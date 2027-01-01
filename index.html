@@ -10,33 +10,137 @@
 <title>ERP单机版</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:-apple-system,system-ui;margin:0;background:#f2f3f5;color:#222}
-.page{padding:12px;max-width:640px;margin:auto}
+body{font-family:-apple-system,system-ui;margin:0;background:#f2f3f5;color:#222;padding-bottom:20px}
+.page{padding:12px;max-width:680px;margin:auto}
 h2{margin:8px 0}
-.tabs{display:flex;gap:8px;margin:10px 0}
-.tabs button{flex:1;padding:12px;border:0;border-radius:8px;background:#e5e6eb;color:#333;font-size:15px}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button{flex:1;padding:10px 4px;border:0;border-radius:8px;background:#e5e6eb;color:#333;font-size:14px}
 .tabs button.active{background:#1677ff;color:#fff}
 .card{background:#fff;border-radius:10px;padding:12px;margin:8px 0;box-shadow:0 1px 2px #0001}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row.wrap{flex-wrap:wrap}
 .btn{padding:8px 12px;border:0;border-radius:8px;background:#1677ff;color:#fff;font-size:14px}
 .btn.gray{background:#e5e6eb;color:#333}
 .btn.red{background:#f53f3f}
-input{padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;width:100%}
+.btn.green{background:#00b42a}
+.btn.small{padding:6px 10px;font-size:13px}
+input,select{padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;width:100%;background:#fff}
 .form{display:flex;gap:8px;margin:8px 0}
 .form input{flex:1}
+.field{margin:8px 0}
+.field label{display:block;font-size:13px;color:#86909c;margin-bottom:4px}
 .ok{color:#00b42a}
 .muted{color:#86909c;font-size:13px}
+.badge{padding:3px 8px;border-radius:999px;font-size:12px;background:#e5e6eb;color:#333}
+.badge.quoted{background:#e8f3ff;color:#1677ff}
+.badge.won{background:#e8ffea;color:#00b42a}
+.badge.void{background:#ffece8;color:#f53f3f}
+.item-row{border-top:1px solid #f0f0f0;padding:10px 0}
+.subtotal{font-weight:600;color:#1677ff;min-width:80px;text-align:right}
+@media(max-width:420px){
+  .tabs button{font-size:13px;padding:9px 2px}
+  .btn{padding:7px 10px;font-size:13px}
+}
 </style>
 </head>
 <body>
 <div class="page">
 <h2>ERP 单机版</h2>
 <div class="tabs">
-<button id="t-todo" class="active" onclick="tab('todo')">待办</button>
+<button id="t-quote" class="active" onclick="tab('quote')">报价</button>
 <button id="t-inv" onclick="tab('inv')">库存</button>
+<button id="t-todo" onclick="tab('todo')">待办</button>
+<button id="t-more" onclick="tab('more')">备份</button>
 </div>
 
-<div id="p-todo">
+<!-- 报价 -->
+<div id="p-quote">
+  <div id="quote-list-view">
+    <div class="form">
+      <input id="quote-search" placeholder="搜索客户/单号/品名" oninput="renderQuotes()">
+      <button class="btn" onclick="newQuote()">新建报价</button>
+    </div>
+    <div id="quote-list"></div>
+  </div>
+
+  <div id="quote-editor" style="display:none">
+    <div class="card">
+      <div class="row">
+        <b id="editor-title">新建报价</b>
+        <button class="btn gray small" onclick="closeEditor()">返回</button>
+      </div>
+      <div class="field">
+        <label>客户</label>
+        <input id="q-customer" placeholder="客户名称">
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1">
+          <label>日期</label>
+          <input id="q-date" type="date">
+        </div>
+        <div class="field" style="flex:1">
+          <label>状态</label>
+          <select id="q-status">
+            <option value="draft">草稿</option>
+            <option value="quoted">已报价</option>
+            <option value="won">已成交</option>
+            <option value="void">作废</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>备注</label>
+        <input id="q-note" placeholder="交期/付款方式/含税说明">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <b>报价明细</b>
+        <button class="btn small" onclick="addItem()">+ 加一行</button>
+      </div>
+      <datalist id="invNames"></datalist>
+      <div id="quote-items"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span>小计</span>
+        <b id="q-subtotal">¥0.00</b>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span>优惠金额</span>
+        <input id="q-discount" type="number" inputmode="decimal" value="0"
+               style="width:120px;text-align:right" oninput="calcQuoteTotal()">
+      </div>
+      <div class="row" style="margin-top:8px">
+        <b>合计</b>
+        <b id="q-total" style="color:#1677ff;font-size:18px">¥0.00</b>
+      </div>
+    </div>
+
+    <div class="row" style="margin:12px 0">
+      <button class="btn gray" onclick="closeEditor()">取消</button>
+      <button class="btn" onclick="saveQuote()">保存报价</button>
+    </div>
+  </div>
+</div>
+
+<!-- 库存 -->
+<div id="p-inv" style="display:none">
+  <div class="form">
+    <input id="q" placeholder="搜索库存" oninput="renderInv()">
+  </div>
+  <div class="form">
+    <input id="new-name" placeholder="品名">
+    <input id="new-qty" type="number" inputmode="decimal" placeholder="数量" style="width:90px;flex:none">
+    <button class="btn" onclick="addInv()">添加</button>
+  </div>
+  <div id="inv-list"></div>
+</div>
+
+<!-- 待办 -->
+<div id="p-todo" style="display:none">
   <div class="form">
     <input id="new-todo" placeholder="新增待办标题">
     <button class="btn" onclick="addTodo()">添加</button>
@@ -44,127 +148,536 @@ input{padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;width:
   <div id="todo-list"></div>
 </div>
 
-<div id="p-inv" style="display:none">
-  <div class="form">
-    <input id="q" placeholder="搜索库存" oninput="renderInv()">
-  </div>
-  <div class="form">
-    <input id="new-name" placeholder="品名">
-    <input id="new-qty" type="number" placeholder="数量" style="width:90px;flex:none">
-    <button class="btn" onclick="addInv()">添加</button>
-  </div>
-  <div id="inv-list"></div>
-</div>
-
-<div class="card">
-  <div class="row">
-    <span class="muted">数据存在本机</span>
-    <div>
-      <button class="btn gray" onclick="exportData()">导出</button>
-      <button class="btn gray" onclick="importData()">导入</button>
+<!-- 备份 -->
+<div id="p-more" style="display:none">
+  <div class="card">
+    <b>数据备份</b>
+    <p class="muted">数据存在本机 Safari。换手机或清理前请先导出。</p>
+    <div class="row wrap">
+      <button class="btn" onclick="exportData()">导出 JSON 备份</button>
+      <button class="btn gray" onclick="importData()">导入 JSON 备份</button>
+      <button class="btn gray" onclick="exportQuotesCSV()">导出报价 CSV</button>
     </div>
   </div>
+  <div class="card">
+    <b>说明</b>
+    <p class="muted">固定用桌面 ERP 图标打开；不要清除 Safari 网站数据；成交扣库存按品名精确匹配。</p>
+  </div>
 </div>
+
 </div>
 
 <script>
-const LS_TODO='erp_todos', LS_INV='erp_inventory';
-const defTodos=[{id:1,title:'采购申请审批',owner:'张三',status:'pending'},{id:2,title:'入库单确认',owner:'李四',status:'pending'}];
-const defInv=[{id:1,name:'螺丝',qty:100},{id:2,name:'纸箱',qty:50}];
+const LS_TODO='erp_todos', LS_INV='erp_inventory', LS_QUOTES='erp_quotes';
+
+const todayStr = () => new Date().toISOString().slice(0,10);
+
+const defTodos=[
+  {id:1,title:'采购申请审批',owner:'张三',status:'pending'},
+  {id:2,title:'入库单确认',owner:'李四',status:'pending'}
+];
+const defInv=[
+  {id:1,name:'螺丝',qty:100},
+  {id:2,name:'纸箱',qty:50}
+];
+const defQuotes=[{
+  id:1,
+  no:'BJ'+todayStr().replace(/-/g,'')+'-001',
+  customer:'示例客户',
+  date:todayStr(),
+  status:'quoted',
+  discount:0,
+  note:'含税不含运费',
+  items:[
+    {name:'螺丝',qty:10,price:2.5},
+    {name:'纸箱',qty:5,price:3.2}
+  ]
+}];
 
 let memory={};
 function load(k,d){
-  try{const v=localStorage.getItem(k);return v?JSON.parse(v):(memory[k]??d)}
-  catch(e){return memory[k]??d}
+  try{
+    const v=localStorage.getItem(k);
+    return v ? JSON.parse(v) : (memory[k] ?? d);
+  }catch(e){ return memory[k] ?? d; }
 }
 function save(k,v){
   memory[k]=v;
-  try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+  try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
 }
 
-let todos=load(LS_TODO,defTodos), inv=load(LS_INV,defInv);
-if(!load(LS_TODO,null))save(LS_TODO,todos);
-if(!load(LS_INV,null))save(LS_INV,inv);
+let todos=load(LS_TODO,defTodos);
+let inv=load(LS_INV,defInv);
+let quotes=load(LS_QUOTES,defQuotes);
+if(!load(LS_TODO,null)) save(LS_TODO,todos);
+if(!load(LS_INV,null)) save(LS_INV,inv);
+if(!load(LS_QUOTES,null)) save(LS_QUOTES,quotes);
+
+let editingQuoteId=null;
+let quoteItems=[];
+
+function money(n){ n=Number(n)||0; return n.toFixed(2); }
+function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function statusName(s){
+  return {draft:'草稿',quoted:'已报价',won:'已成交',void:'作废'}[s] || s || '草稿';
+}
 
 function tab(n){
-  document.getElementById('p-todo').style.display=n==='todo'?'block':'none';
-  document.getElementById('p-inv').style.display=n==='inv'?'block':'none';
-  document.getElementById('t-todo').className=n==='todo'?'active':'';
-  document.getElementById('t-inv').className=n==='inv'?'active':'';
-  if(n==='inv')renderInv();
+  ['quote','inv','todo','more'].forEach(x=>{
+    document.getElementById('p-'+x).style.display = (x===n ? 'block' : 'none');
+    const b=document.getElementById('t-'+x);
+    if(b) b.className = (x===n ? 'active' : '');
+  });
+  if(n==='quote'){ closeEditor(); renderQuotes(); }
+  if(n==='inv') renderInv();
+  if(n==='todo') renderTodo();
 }
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
-function renderTodo(){
-  document.getElementById('todo-list').innerHTML=todos.map(x=>`
+/* ---------- 报价 ---------- */
+function quoteSubtotal(q){
+  return (q.items||[]).reduce((s,it)=> s + (Number(it.qty)||0)*(Number(it.price)||0), 0);
+}
+function quoteTotal(q){
+  if(typeof q.total==='number') return q.total;
+  return Math.max(0, quoteSubtotal(q) - (Number(q.discount)||0));
+}
+function genQuoteNo(){
+  const d=todayStr().replace(/-/g,'');
+  const t=String(Date.now()).slice(-5);
+  return 'BJ'+d+'-'+t;
+}
+
+function renderQuotes(){
+  const kw=(document.getElementById('quote-search').value||'').toLowerCase();
+  const list=quotes.filter(q=>{
+    if(!kw) return true;
+    const text=(q.no+' '+q.customer+' '+(q.items||[]).map(x=>x.name).join(' ')).toLowerCase();
+    return text.includes(kw);
+  });
+
+  document.getElementById('quote-list').innerHTML=list.map(q=>`
     <div class="card">
-      <div class="row"><b>${esc(x.title)}</b><span class="muted">${esc(x.owner)}</span></div>
-      <div class="row" style="margin-top:8px">
-        <span>${x.status==='approved'?'<span class="ok">已审批</span>':'待审批'}</span>
-        <div>
-          ${x.status==='pending'?`<button class="btn" onclick="approve(${x.id})">审批</button>`:''}
-          <button class="btn red" onclick="delTodo(${x.id})">删除</button>
-        </div>
+      <div class="row">
+        <b>${esc(q.no)}</b>
+        <span class="badge ${esc(q.status)}">${statusName(q.status)}</span>
       </div>
-    </div>`).join('')||'<div class="muted">暂无</div>';
+      <div class="row" style="margin-top:6px">
+        <span>${esc(q.customer)}</span>
+        <span class="muted">${esc(q.date)}</span>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <span class="muted">${(q.items||[]).length} 项明细</span>
+        <b style="color:#1677ff">¥${money(quoteTotal(q))}</b>
+      </div>
+      <div class="row wrap" style="margin-top:8px">
+        <button class="btn small" onclick="editQuote(${q.id})">编辑</button>
+        <button class="btn gray small" onclick="shareQuote(${q.id})">分享</button>
+        ${q.status!=='won' && q.status!=='void'
+          ? `<button class="btn green small" onclick="winQuote(${q.id})">成交扣库存</button>`
+          : ''}
+        <button class="btn red small" onclick="delQuote(${q.id})">删除</button>
+      </div>
+    </div>
+  `).join('') || '<div class="muted">暂无报价</div>';
 }
-function addTodo(){
-  const el=document.getElementById('new-todo');
-  const v=el.value.trim(); if(!v)return;
-  todos.unshift({id:Date.now(),title:v,owner:'我',status:'pending'});
-  save(LS_TODO,todos); el.value=''; renderTodo();
-}
-function approve(id){const t=todos.find(x=>x.id===id);if(t){t.status='approved';save(LS_TODO,todos);renderTodo()}}
-function delTodo(id){todos=todos.filter(x=>x.id!==id);save(LS_TODO,todos);renderTodo()}
 
+function refreshInvDatalist(){
+  document.getElementById('invNames').innerHTML =
+    inv.map(x=>`<option value="${esc(x.name)}"></option>`).join('');
+}
+
+function newQuote(){
+  editingQuoteId=null;
+  document.getElementById('editor-title').textContent='新建报价';
+  document.getElementById('q-customer').value='';
+  document.getElementById('q-date').value=todayStr();
+  document.getElementById('q-status').value='draft';
+  document.getElementById('q-note').value='';
+  document.getElementById('q-discount').value='0';
+  quoteItems=[{name:'',qty:1,price:0}];
+  refreshInvDatalist();
+  renderQuoteItems();
+  calcQuoteTotal();
+  document.getElementById('quote-list-view').style.display='none';
+  document.getElementById('quote-editor').style.display='block';
+}
+
+function editQuote(id){
+  const q=quotes.find(x=>x.id===id);
+  if(!q) return;
+  editingQuoteId=id;
+  document.getElementById('editor-title').textContent='编辑报价';
+  document.getElementById('q-customer').value=q.customer||'';
+  document.getElementById('q-date').value=q.date||todayStr();
+  document.getElementById('q-status').value=q.status||'draft';
+  document.getElementById('q-note').value=q.note||'';
+  document.getElementById('q-discount').value=q.discount||0;
+  quoteItems=(q.items||[]).map(it=>({
+    name:it.name||'',
+    qty:Number(it.qty)||0,
+    price:Number(it.price)||0
+  }));
+  if(!quoteItems.length) quoteItems=[{name:'',qty:1,price:0}];
+  refreshInvDatalist();
+  renderQuoteItems();
+  calcQuoteTotal();
+  document.getElementById('quote-list-view').style.display='none';
+  document.getElementById('quote-editor').style.display='block';
+}
+
+function closeEditor(){
+  editingQuoteId=null;
+  const ed=document.getElementById('quote-editor');
+  const lv=document.getElementById('quote-list-view');
+  if(ed) ed.style.display='none';
+  if(lv) lv.style.display='block';
+}
+
+function renderQuoteItems(){
+  const box=document.getElementById('quote-items');
+  box.innerHTML=quoteItems.map((it,i)=>`
+    <div class="item-row">
+      <div class="row">
+        <input list="invNames" placeholder="品名/规格" value="${esc(it.name)}"
+               oninput="updateItem(${i},'name',this.value)">
+        <button class="btn red small" onclick="removeItem(${i})">删</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <input type="number" inputmode="decimal" placeholder="数量"
+               value="${it.qty}" oninput="updateItem(${i},'qty',this.value)" style="width:28%">
+        <span class="muted">×</span>
+        <input type="number" inputmode="decimal" placeholder="单价"
+               value="${it.price}" oninput="updateItem(${i},'price',this.value)" style="width:32%">
+        <span class="subtotal" id="sub-${i}">¥${money((Number(it.qty)||0)*(Number(it.price)||0))}</span>
+      </div>
+    </div>
+  `).join('') || '<div class="muted">暂无明细，点“加一行”</div>';
+}
+
+function addItem(){
+  quoteItems.push({name:'',qty:1,price:0});
+  renderQuoteItems();
+  calcQuoteTotal();
+}
+
+function removeItem(i){
+  quoteItems.splice(i,1);
+  if(!quoteItems.length) quoteItems=[{name:'',qty:1,price:0}];
+  renderQuoteItems();
+  calcQuoteTotal();
+}
+
+function updateItem(i,field,val){
+  if(!quoteItems[i]) return;
+  if(field==='name') quoteItems[i].name=val;
+  else quoteItems[i][field] = val==='' ? 0 : Number(val);
+  const sub=document.getElementById('sub-'+i);
+  if(sub) sub.textContent='¥'+money((Number(quoteItems[i].qty)||0)*(Number(quoteItems[i].price)||0));
+  calcQuoteTotal();
+}
+
+function calcQuoteTotal(){
+  const subtotal=quoteItems.reduce((s,it)=> s + (Number(it.qty)||0)*(Number(it.price)||0), 0);
+  const discount=Number(document.getElementById('q-discount').value)||0;
+  document.getElementById('q-subtotal').textContent='¥'+money(subtotal);
+  document.getElementById('q-total').textContent='¥'+money(Math.max(0,subtotal-discount));
+}
+
+function saveQuote(){
+  const customer=document.getElementById('q-customer').value.trim();
+  const date=document.getElementById('q-date').value || todayStr();
+  const status=document.getElementById('q-status').value || 'draft';
+  const note=document.getElementById('q-note').value.trim();
+  const discount=Number(document.getElementById('q-discount').value)||0;
+
+  const items=quoteItems
+    .filter(it=>String(it.name||'').trim()!=='')
+    .map(it=>({
+      name:String(it.name).trim(),
+      qty:Number(it.qty)||0,
+      price:Number(it.price)||0
+    }));
+
+  if(!items.length){ alert('至少填一行品名'); return; }
+
+  const subtotal=items.reduce((s,it)=> s + it.qty*it.price, 0);
+  const total=Math.max(0, subtotal-discount);
+
+  if(editingQuoteId){
+    const q=quotes.find(x=>x.id===editingQuoteId);
+    if(q){
+      Object.assign(q,{
+        customer:customer||'未填写客户',
+        date, status, note, discount, total, items
+      });
+    }
+  }else{
+    quotes.unshift({
+      id:Date.now(),
+      no:genQuoteNo(),
+      customer:customer||'未填写客户',
+      date, status, note, discount, total, items
+    });
+  }
+
+  save(LS_QUOTES,quotes);
+  closeEditor();
+  renderQuotes();
+}
+
+function delQuote(id){
+  if(!confirm('确定删除这条报价？')) return;
+  quotes=quotes.filter(x=>x.id!==id);
+  save(LS_QUOTES,quotes);
+  renderQuotes();
+}
+
+function quoteText(q){
+  const lines=[];
+  lines.push('【报价单】'+q.no);
+  lines.push('客户：'+q.customer);
+  lines.push('日期：'+q.date);
+  lines.push('状态：'+statusName(q.status));
+  lines.push('--------');
+  (q.items||[]).forEach((it,i)=>{
+    lines.push(`${i+1}. ${it.name}  ${it.qty} × ${money(it.price)} = ¥${money((Number(it.qty)||0)*(Number(it.price)||0))}`);
+  });
+  const subtotal=quoteSubtotal(q);
+  if(Number(q.discount)) lines.push('优惠：-¥'+money(q.discount));
+  lines.push('合计：¥'+money(quoteTotal(q)));
+  if(q.note) lines.push('备注：'+q.note);
+  return lines.join('\n');
+}
+
+async function shareQuote(id){
+  const q=quotes.find(x=>x.id===id);
+  if(!q) return;
+  const text=quoteText(q);
+  if(navigator.share){
+    try{
+      await navigator.share({title:'报价单 '+q.no, text});
+      return;
+    }catch(e){
+      if(e && e.name==='AbortError') return;
+    }
+  }
+  copyText(text);
+}
+
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text)
+      .then(()=>alert('报价单已复制，可粘贴到微信'))
+      .catch(()=>fallbackCopy(text));
+  }else{
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;
+  ta.style.position='fixed';
+  ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{
+    document.execCommand('copy');
+    alert('报价单已复制');
+  }catch(e){
+    alert('复制失败，请手动长按复制');
+  }
+  ta.remove();
+}
+
+function winQuote(id){
+  const q=quotes.find(x=>x.id===id);
+  if(!q) return;
+  if(!confirm('标记为已成交，并按明细扣减库存？')) return;
+
+  const notFound=[];
+  (q.items||[]).forEach(it=>{
+    const name=String(it.name||'').trim();
+    const target=inv.find(x=>String(x.name).trim()===name);
+    if(target){
+      target.qty=(Number(target.qty)||0)-(Number(it.qty)||0);
+    }else{
+      notFound.push(name);
+    }
+  });
+
+  save(LS_INV,inv);
+  q.status='won';
+  save(LS_QUOTES,quotes);
+  renderQuotes();
+  renderInv();
+
+  alert(notFound.length
+    ? '已成交。库存中未找到：'+notFound.join('、')
+    : '已成交并扣减库存');
+}
+
+/* ---------- 库存 ---------- */
 function renderInv(){
-  const q=(document.getElementById('q').value||'').toLowerCase();
-  const list=inv.filter(x=>x.name.toLowerCase().includes(q));
+  const kw=(document.getElementById('q').value||'').toLowerCase();
+  const list=inv.filter(x=>String(x.name||'').toLowerCase().includes(kw));
   document.getElementById('inv-list').innerHTML=list.map(x=>`
     <div class="card">
       <div class="row">
         <b>${esc(x.name)}</b>
         <span>数量：${x.qty}</span>
-        <button class="btn red" onclick="delInv(${x.id})">删</button>
       </div>
-    </div>`).join('')||'<div class="muted">暂无</div>';
+      <div class="row wrap" style="margin-top:8px">
+        <button class="btn gray small" onclick="incInv(${x.id},-1)">-1</button>
+        <button class="btn gray small" onclick="incInv(${x.id},1)">+1</button>
+        <button class="btn small" onclick="setInvQty(${x.id})">改数量</button>
+        <button class="btn red small" onclick="delInv(${x.id})">删</button>
+      </div>
+    </div>
+  `).join('') || '<div class="muted">暂无库存</div>';
 }
-function addInv(){
-  const n=document.getElementById('new-name'), q=document.getElementById('new-qty');
-  const name=n.value.trim(), qty=Number(q.value);
-  if(!name||!qty)return;
-  inv.unshift({id:Date.now(),name,qty});
-  save(LS_INV,inv); n.value=''; q.value=''; renderInv();
-}
-function delInv(id){inv=inv.filter(x=>x.id!==id);save(LS_INV,inv);renderInv()}
 
+function addInv(){
+  const n=document.getElementById('new-name');
+  const q=document.getElementById('new-qty');
+  const name=n.value.trim();
+  const qty=q.value==='' ? 0 : Number(q.value);
+  if(!name || isNaN(qty)) return;
+  inv.unshift({id:Date.now(),name,qty});
+  save(LS_INV,inv);
+  n.value=''; q.value='';
+  renderInv();
+}
+
+function incInv(id,d){
+  const it=inv.find(x=>x.id===id);
+  if(!it) return;
+  it.qty=(Number(it.qty)||0)+d;
+  save(LS_INV,inv);
+  renderInv();
+}
+
+function setInvQty(id){
+  const it=inv.find(x=>x.id===id);
+  if(!it) return;
+  const v=prompt('输入新数量', it.qty);
+  if(v===null) return;
+  const n=Number(v);
+  if(isNaN(n)){ alert('请输入数字'); return; }
+  it.qty=n;
+  save(LS_INV,inv);
+  renderInv();
+}
+
+function delInv(id){
+  if(!confirm('确定删除这项库存？')) return;
+  inv=inv.filter(x=>x.id!==id);
+  save(LS_INV,inv);
+  renderInv();
+}
+
+/* ---------- 待办 ---------- */
+function renderTodo(){
+  document.getElementById('todo-list').innerHTML=todos.map(x=>`
+    <div class="card">
+      <div class="row">
+        <b>${esc(x.title)}</b>
+        <span class="muted">${esc(x.owner)}</span>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span>${x.status==='approved'?'<span class="ok">已审批</span>':'待审批'}</span>
+        <div class="row">
+          ${x.status==='pending'?`<button class="btn small" onclick="approve(${x.id})">审批</button>`:''}
+          <button class="btn red small" onclick="delTodo(${x.id})">删除</button>
+        </div>
+      </div>
+    </div>
+  `).join('') || '<div class="muted">暂无待办</div>';
+}
+
+function addTodo(){
+  const el=document.getElementById('new-todo');
+  const v=el.value.trim();
+  if(!v) return;
+  todos.unshift({id:Date.now(),title:v,owner:'我',status:'pending'});
+  save(LS_TODO,todos);
+  el.value='';
+  renderTodo();
+}
+
+function approve(id){
+  const t=todos.find(x=>x.id===id);
+  if(t){ t.status='approved'; save(LS_TODO,todos); renderTodo(); }
+}
+
+function delTodo(id){
+  todos=todos.filter(x=>x.id!==id);
+  save(LS_TODO,todos);
+  renderTodo();
+}
+
+/* ---------- 备份 ---------- */
 function exportData(){
-  const data={todos,inv};
+  const data={todos,inv,quotes};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download='erp-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.download='erp-backup-'+todayStr()+'.json';
   document.body.appendChild(a); a.click(); a.remove();
 }
+
 function importData(){
   const input=document.createElement('input');
-  input.type='file'; input.accept='.json';
+  input.type='file';
+  input.accept='.json';
   input.onchange=e=>{
-    const f=e.target.files[0]; if(!f)return;
+    const f=e.target.files[0];
+    if(!f) return;
     const r=new FileReader();
-    r.onload=()=>{try{
-      const d=JSON.parse(r.result);
-      if(d.todos)todos=d.todos; if(d.inv)inv=d.inv;
-      save(LS_TODO,todos); save(LS_INV,inv);
-      renderTodo(); renderInv();
-      alert('导入成功');
-    }catch(err){alert('文件格式不对')}};
+    r.onload=()=>{
+      try{
+        const d=JSON.parse(r.result);
+        if(Array.isArray(d.todos)) todos=d.todos;
+        if(Array.isArray(d.inv)) inv=d.inv;
+        if(Array.isArray(d.quotes)) quotes=d.quotes;
+        save(LS_TODO,todos);
+        save(LS_INV,inv);
+        save(LS_QUOTES,quotes);
+        renderTodo(); renderInv(); renderQuotes();
+        alert('导入成功');
+      }catch(err){
+        alert('文件格式不对');
+      }
+    };
     r.readAsText(f);
   };
   input.click();
 }
 
-renderTodo(); renderInv();
+function exportQuotesCSV(){
+  if(!quotes.length){ alert('暂无报价'); return; }
+  const rows=[['单号','客户','日期','状态','品名','数量','单价','行小计','优惠','整单合计','备注']];
+  quotes.forEach(q=>{
+    (q.items||[]).forEach((it,i)=>{
+      rows.push([
+        q.no, q.customer, q.date, statusName(q.status),
+        it.name, it.qty, money(it.price),
+        money((Number(it.qty)||0)*(Number(it.price)||0)),
+        i===0 ? money(q.discount||0) : '',
+        i===0 ? money(quoteTotal(q)) : '',
+        i===0 ? (q.note||'') : ''
+      ]);
+    });
+  });
+  const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='erp-quotes-'+todayStr()+'.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+tab('quote');
 </script>
 </body>
 </html>
