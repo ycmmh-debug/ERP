@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>湖北冠越农产品贸易有限公司</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,system-ui;margin:0;background:#f2f3f5;color:#222;font-size:13px;padding:6px 6px 30px}
+.top,.tabs,.row,.fx,.mode,.chips{display:flex;gap:5px;align-items:center}
+.top{background:#fff;padding:7px;border-radius:8px;margin-bottom:6px}
+.top b{flex:1;text-align:center;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button,.tabs button{flex:1;padding:7px 2px;border:0;border-radius:8px;background:#e5e6eb;color:#333;font-size:12px}
+.tabs{margin-bottom:6px}
+.top .on,.tabs .on{background:#1677ff;color:#fff}
+.sy{flex:none!important;max-width:76px!important;font-size:11px!important;background:#e8f3ff!important;color:#1677ff!important}
+.sy.err{background:#ffece8!important;color:#f53f3f!important}
+.c{background:#fff;border-radius:10px;padding:7px;margin:6px 0;box-shadow:0 1px 2px #0001}
+.row{justify-content:space-between;flex-wrap:wrap}
+.b{padding:6px 8px;border:0;border-radius:8px;background:#1677ff;color:#fff;font-size:12px}
+.g{background:#e5e6eb;color:#333}.r{background:#f53f3f}.gr{background:#00b42a}.s{padding:4px 6px;font-size:11px}
+input,select,textarea{padding:5px;border:1px solid #ddd;border-radius:6px;width:100%;font-size:12px;background:#fff;color:#222}
+input[type=checkbox],input[type=radio]{width:auto}
+label{display:block;font-size:11px;color:#666;margin:3px 0 1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fx label{text-align:center}.fx input{text-align:center;height:32px}
+.wrap{overflow-x:auto;border:1px solid #ddd;border-radius:8px}
+table{border-collapse:collapse;width:max-content;min-width:100%;font-size:10px}
+th,td{border:1px solid #e5e6eb;padding:2px;text-align:center;white-space:nowrap}
+th{background:#f7f8fa}
+td input,td select{padding:2px;font-size:10px;min-width:0;border-radius:4px}
+.vnd{color:#d54941;font-weight:600;text-align:right}.nr{text-align:right}.m{color:#86909c;font-size:11px}
+.mode{padding:5px;background:#eef5ff;border-radius:8px;margin:5px 0}
+.mode label{margin:0;color:#1677ff;font-weight:600;display:inline-flex;gap:3px}
+.chips{flex-wrap:wrap;justify-content:flex-start;margin:5px 0}
+.chip{padding:4px 8px;border-radius:99px;border:1px solid #d9e8ff;background:#f2f8ff;color:#1677ff;font-size:11px}
+.fee{width:100%;table-layout:fixed;font-size:11px}
+.fee td,.fee th{padding:3px 2px}.fee input{text-align:right;padding:2px}
+.hide{display:none}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}
+.sum div{background:#f7f8fa;border-radius:8px;padding:5px;font-size:12px}
+#gd{margin-top:6px;line-height:1.6}
+#pa{display:none}
+@media print{
+body>*{display:none!important}
+#pa{display:block!important;width:100%;color:#000;font-size:10px}
+#pa table{width:100%;border-collapse:collapse;table-layout:fixed}
+#pa th,#pa td{border:1px solid #333;padding:3px;text-align:center;word-break:break-all}
+#pa .pt{text-align:center;font-size:18px;font-weight:700}
+#pa .pc{text-align:center;font-size:12px;margin-bottom:5px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <b>湖北冠越农产品贸易有限公司</b>
+  <button id="sy" class="sy" onclick="pull(1)">同步</button>
+</div>
+<div class="tabs">
+  <button id="nq" class="on" onclick="go('q')">产品报价</button>
+  <button id="np" onclick="go('p')">产品</button>
+  <button id="nc" onclick="go('c')">客户</button>
+  <button id="nb" onclick="go('b')">备份</button>
+</div>
+
+<div id="pq">
+  <div id="ql">
+    <div class="row"><input id="qs" placeholder="搜索客户/日期/品种" oninput="rQ()"></div>
+    <div class="row" style="margin-top:5px">
+      <button class="b" style="flex:1" onclick="nQ('box')">+ 新建（按箱PCS）</button>
+      <button class="b gr" style="flex:1" onclick="nQ('kg')">+ 新建（按公斤KG）</button>
+    </div>
+    <div id="qlist"></div>
+  </div>
+
+  <div id="qe" class="hide">
+    <div class="c">
+      <div class="row"><b id="et">报价表</b><button class="b g s" onclick="cQ()">返回</button></div>
+      <label>客户（可不选）</label>
+      <div class="row"><select id="qc" onchange="calc()" style="flex:1"></select><button class="b g s" onclick="go('c')">管理客户</button></div>
+      <div class="fx">
+        <div><label>日期</label><input id="qd" type="date"></div>
+        <div><label>汇率 1CNY=?VND</label><input id="qf" inputmode="numeric" value="3,900" oninput="onFx(this)"></div>
+      </div>
+      <label>备注/条款</label><input id="qn" placeholder="FOB/付款方式">
+    </div>
+
+    <div class="c">
+      <div class="row"><b>货款部分</b><button class="b s" onclick="addI()">+ 空白行</button></div>
+      <div class="mode">
+        <span>计价：</span>
+        <label><input type="radio" name="um" value="box" onchange="setM('box')">按箱(PCS)</label>
+        <label><input type="radio" name="um" value="kg" onchange="setM('kg')">按公斤(KG)</label>
+      </div>
+      <div class="chips">
+        <span class="m">快捷品种：</span>
+        <button class="chip" onclick="addI('金枕')">+金枕</button>
+        <button class="chip" onclick="addI('干尧')">+干尧</button>
+        <button class="chip" onclick="addI('猫山王')">+猫山王</button>
+        <button class="chip" onclick="addI('菠萝蜜')">+菠萝蜜</button>
+      </div>
+      <div class="wrap">
+        <table>
+          <thead><tr><th>品种</th><th>分类</th><th id="hw">单重KG</th><th>单价VND</th><th id="hq">数量PCS</th><th>比例</th><th>金额VND</th><th>金额CNY</th><th id="hl">上车/箱</th><th id="hi">境外/箱</th><th id="hd">境内/箱</th><th>删</th></tr></thead>
+          <tbody id="gt"></tbody>
+          <tfoot><tr><td colspan="4">货款合计</td><td id="tp" class="nr">0</td><td>100%</td><td id="tv" class="vnd">₫0</td><td id="tc" class="nr">¥0.00</td><td colspan="4"></td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="c">
+      <div class="row"><b>费用部分</b></div>
+      <div class="row" style="margin:5px 0"><span>境内税金税率：</span><input id="qr" type="number" value="9" oninput="calc()" style="width:64px;text-align:right"><span>%</span></div>
+      <div class="wrap">
+        <table class="fee">
+          <thead><tr><th>项目</th><th>输入金额</th><th>金额CNY</th><th id="hs">分摊/箱</th></tr></thead>
+          <tbody>
+            <tr><td>境外物流(VND)<label style="display:inline;color:#1677ff"><input type="checkbox" id="ki" checked onchange="calc()">计税</label></td><td><input id="fi" inputmode="numeric" value="95,000,000" oninput="fv(this)"></td><td id="ci"></td><td id="bi"></td></tr>
+            <tr><td>境外清关(VND)<label style="display:inline;color:#1677ff"><input type="checkbox" id="kc" checked onchange="calc()">计税</label></td><td><input id="fc" inputmode="numeric" value="70,000,000" oninput="fv(this)"></td><td id="cc"></td><td id="bc"></td></tr>
+            <tr><td>境外单证(VND)<label style="display:inline;color:#1677ff"><input type="checkbox" id="kd" checked onchange="calc()">计税</label></td><td><input id="fd" inputmode="numeric" value="0" oninput="fv(this)"></td><td id="cd"></td><td id="bd"></td></tr>
+            <tr><td>境外小计</td><td id="vis" class="vnd">₫0</td><td id="cis"></td><td id="bis"></td></tr>
+            <tr><td>境内税金(<span id="trate">9%</span>)</td><td class="m">自动</td><td id="ct"></td><td id="bt"></td></tr>
+            <tr><td>境内清关(CNY)</td><td><input id="fdc" type="number" value="4500" oninput="calc()"></td><td id="cdc"></td><td id="bdc"></td></tr>
+            <tr><td>境内物流(CNY)</td><td><input id="fdl" type="number" value="0" oninput="calc()"></td><td id="cdl"></td><td id="bdl"></td></tr>
+            <tr><td>境内代卖(CNY)</td><td><input id="fda" type="number" value="0" oninput="calc()"></td><td id="cda"></td><td id="bda"></td></tr>
+            <tr><td>境内其他(CNY)</td><td><input id="fdo" type="number" value="0" oninput="calc()"></td><td id="cdo"></td><td id="bdo"></td></tr>
+            <tr><td>境内小计</td><td>-</td><td id="cds"></td><td id="bds"></td></tr>
+            <tr><td>费用合计</td><td>-</td><td id="cft"></td><td id="bft"></td></tr>
+            <tr><td>总成本</td><td>-</td><td id="cgt"></td><td id="bgt"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="c">
+      <div class="row"><b>报价汇总</b></div>
+      <div class="sum">
+        <div><span class="m" id="lp">总数量</span><br><b id="sp">0 PCS</b></div>
+        <div><span class="m">货款合计</span><br><b id="sv">₫0</b></div>
+        <div><span class="m">货款CNY</span><br><b id="sc">¥0.00</b></div>
+        <div><span class="m">费用合计</span><br><b id="sf">¥0.00</b></div>
+        <div><span class="m">总成本CNY</span><br><b id="st">¥0.00</b></div>
+        <div><span class="m" id="lb">平均成本/箱</span><br><b id="sb">¥0.00</b></div>
+      </div>
+      <div id="gd" class="m"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="b g" onclick="cQ()">取消</button>
+        <button class="b" onclick="sQ(0)">保存报价</button>
+        <button class="b gr" onclick="sQ(1)">保存并生成PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pp" class="hide">
+  <div class="c">
+    <b>新增产品</b>
+    <div class="g2"><div><label>品种</label><input id="pv" value="金枕"></div><div><label>分类</label><input id="pg" value="A"></div></div>
+    <div class="g2"><div><label>单重KG</label><input id="pw" type="number" value="9"></div><div><label>单价VND</label><input id="pu" inputmode="numeric" value="0" oninput="onUp(this)"></div></div>
+    <label>备注</label><input id="pn">
+    <div class="row" style="margin-top:5px"><button class="b" onclick="sP()">保存产品</button><button class="b g" onclick="pR()">清空</button></div>
+  </div>
+  <div class="c">
+    <b>批量添加</b>
+    <div class="m">每行：品种 分类 单重KG 单价VND 备注</div>
+    <textarea id="pb" rows="4" placeholder="金枕 A 9 130000 鲜果&#10;菠萝蜜 A 1 30000 按公斤"></textarea>
+    <button class="b gr" style="margin-top:5px" onclick="bP()">批量添加</button>
+  </div>
+  <div id="plist"></div>
+</div>
+
+<div id="pc" class="hide">
+  <div class="c">
+    <b>新增客户</b>
+    <label>客户名称</label><input id="cn">
+    <div class="g2"><div><label>联系人</label><input id="ct"></div><div><label>电话</label><input id="cp"></div></div>
+    <label>地址/备注</label><input id="ca">
+    <button class="b" style="margin-top:5px" onclick="addC()">保存客户</button>
+  </div>
+  <div id="clist"></div>
+</div>
+
+<div id="pbk" class="hide">
+  <div class="c">
+    <b>系统备份</b>
+    <p class="m">已连云端同步。也可手动导出/导入JSON。</p>
+    <div class="row">
+      <button class="b" onclick="pull(1)">立即同步</button>
+      <button class="b g" onclick="exp()">导出JSON</button>
+      <button class="b g" onclick="imp()">导入JSON</button>
+    </div>
+    <div id="msg" class="m" style="margin-top:5px"></div>
+  </div>
+</div>
+
+<div id="pa"></div>
+
+<script>
+const SB_URL='https://royifthvaqifsxjlinbg.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJveWlmdGh2YXFpZnN4amxpbmJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg4MDc5NzQsImV4cCI6MjExNDM4Mzk3NH0.GpvOD3Xw6h2MZ4gaAPTYH--jGXcSw5yJ62GugT0ZovM';
+const K={q:'gy_q11',p:'gy_p11',c:'gy_c11',m:'gy_m11'};
+const $=i=>document.getElementById(i),n=v=>Number(v)||0,num=v=>Number(String(v??'').replace(/,/g,''))||0,fI=v=>Math.round(n(v)).toLocaleString('en-US'),fV=v=>Math.round(num(v)).toLocaleString('en-US'),f2=v=>n(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),td=()=>new Date().toISOString().slice(0,10),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let qs=L(K.q,[]),ps=L(K.p,[{id:1,variety:'金枕',grade:'A',weight:9,unitPriceVnd:130000,note:'鲜果'},{id:2,variety:'金枕',grade:'B',weight:9,unitPriceVnd:110000,note:''},{id:3,variety:'金枕',grade:'C',weight:9,unitPriceVnd:83000,note:''},{id:4,variety:'菠萝蜜',grade:'A',weight:1,unitPriceVnd:30000,note:'按公斤'}]),cs=L(K.c,[{id:1,name:'示例越南客户',contact:'Nguyen',phone:'+84',addr:'胡志明'}]),meta=L(K.m,{t:0});
+if(!localStorage.getItem(K.q))S(K.q,qs);if(!localStorage.getItem(K.p))S(K.p,ps);if(!localStorage.getItem(K.c))S(K.c,cs);if(!localStorage.getItem(K.m))S(K.m,meta);
+let edQ=null,its=[],fx=3900,um='box',busy=0;
+
+function sy(txt,err){
+  const b=$('sy');if(b){b.textContent=txt;b.className='sy'+(err?' err':'');}
+  const m=$('msg');if(m)m.textContent=txt+(err?'：检查网络/翻墙或云端表权限':'');
+}
+function H(){return{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};}
+async function pull(manual){
+  if(busy)return;busy=1;if(manual)sy('同步中...');
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/erp_state?id=eq.default&select=data',{headers:H()});
+    if(!r.ok)throw Error('读取HTTP '+r.status);
+    const arr=await r.json();
+    if(arr&&arr.length){
+      const d=arr[0].data||{},rt=n(d._t)||0;
+      if(rt>n(meta.t)){
+        if(Array.isArray(d.qs))qs=d.qs;
+        if(Array.isArray(d.ps))ps=d.ps;
+        if(Array.isArray(d.cs))cs=d.cs;
+        meta.t=rt;S(K.q,qs);S(K.p,ps);S(K.c,cs);S(K.m,meta);
+        rQ();rP();rC();
+      }
+      sy('已同步');
+    }else{
+      meta.t=Date.now();S(K.m,meta);
+      const body={id:'default',data:{_t:meta.t,qs,ps,cs},updated_at:new Date().toISOString()};
+      const r2=await fetch(SB_URL+'/rest/v1/erp_state?on_conflict=id',{method:'POST',headers:{...H(),'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(body)});
+      if(!r2.ok)throw Error('上传HTTP '+r2.status);
+      sy('已同步');
+    }
+  }catch(e){
+    sy('同步异常',1);
+    const m=$('msg');if(m)m.textContent='异常：'+e.message;
+  }finally{busy=0;}
+}
+async function push(){
+  if(busy)return;busy=1;
+  try{
+    meta.t=Date.now();S(K.m,meta);
+    const body={id:'default',data:{_t:meta.t,qs,ps,cs},updated_at:new Date().toISOString()};
+    const r=await fetch(SB_URL+'/rest/v1/erp_state?on_conflict=id',{method:'POST',headers:{...H(),'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(body)});
+    if(!r.ok)throw Error('上传HTTP '+r.status);
+    sy('已同步');
+  }catch(e){
+    sy('同步异常',1);
+    const m=$('msg');if(m)m.textContent='异常：'+e.message;
+  }finally{busy=0;}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull(0);});
+window.addEventListener('focus',()=>pull(0));
+
+function go(t){
+  ['q','p','c','b'].forEach(x=>{$('p'+x).classList.toggle('hide',x!==t);$('n'+x).classList.toggle('on',x===t);});
+  if(t==='q'){cQ();rQ();}
+  if(t==='p')rP();
+  if(t==='c')rC();
+}
+function titleOf(a){const f=(a||[]).find(x=>String(x.variety||'').trim());return f?String(f.variety).trim()+'报价表':'报价表';}
+function fillC(sel){$('qc').innerHTML='<option value="">-- 不选客户 --</option>'+cs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');if(sel)$('qc').value=String(sel);}
+function onFx(el){let r=el.value.replace(/\D/g,'');fx=r?parseInt(r):0;el.value=r?fx.toLocaleString('en-US'):'';calc();}
+function fv(el){let r=el.value.replace(/\D/g,'');el.value=r?parseInt(r).toLocaleString('en-US'):'';calc();}
+function onUp(el){let r=el.value.replace(/\D/g,'');el.value=r?parseInt(r).toLocaleString('en-US'):'';}
+function setM(m){um=m==='kg'?'kg':'box';document.querySelectorAll('input[name=um]').forEach(r=>r.checked=r.value===um);rG();calc();}
+function hdr(){
+  const kg=um==='kg';
+  $('hw').textContent=kg?'单重KG(不计)':'单重KG';
+  $('hq').textContent=kg?'数量KG':'数量PCS';
+  $('hl').textContent=kg?'上车/KG':'上车/箱';
+  $('hi').textContent=kg?'境外/KG':'境外/箱';
+  $('hd').textContent=kg?'境内/KG':'境内/箱';
+  $('hs').textContent=kg?'分摊/KG':'分摊/箱';
+  $('lp').textContent=kg?'总公斤':'总数量';
+  $('lb').textContent=kg?'平均成本/KG':'平均成本/箱';
+}
+function rG(){
+  hdr();const kg=um==='kg';
+  const vs=[...new Set(['金枕','干尧','猫山王','菠萝蜜',...ps.map(p=>p.variety)])];
+  const gs=[...new Set(['A','B','C',...ps.map(p=>p.grade)])];
+  $('gt').innerHTML=its.map((it,i)=>`<tr>
+    <td><select onchange="upd(${i},'variety',this.value)">${vs.map(v=>`<option ${v===it.variety?'selected':''}>${esc(v)}</option>`).join('')}</select></td>
+    <td><select onchange="upd(${i},'grade',this.value)">${gs.map(g=>`<option ${g===it.grade?'selected':''}>${esc(g)}</option>`).join('')}</select></td>
+    <td><input type="number" value="${kg?1:it.weight}" ${kg?'disabled':''} oninput="upd(${i},'weight',this.value)" style="width:34px"></td>
+    <td><input inputmode="numeric" value="${fV(it.up)}" oninput="onUpI(this,${i})" style="width:60px;text-align:right"></td>
+    <td><input type="number" value="${it.qty}" oninput="upd(${i},'qty',this.value)" style="width:40px"></td>
+    <td id="rr${i}" class="nr"></td><td id="rv${i}" class="vnd"></td><td id="rc${i}" class="nr"></td>
+    <td id="rl${i}" class="nr"></td><td id="ri${i}" class="nr"></td><td id="rd${i}" class="nr"></td>
+    <td><button class="b r s" onclick="rmI(${i})">删</button></td>
+  </tr>`).join('');
+}
+function onUpI(el,i){let r=el.value.replace(/\D/g,'');const v=r?parseInt(r):0;el.value=r?v.toLocaleString('en-US'):'';if(its[i])its[i].up=v;calc();}
+function upd(i,k,v){
+  if(!its[i])return;
+  if(k==='variety'||k==='grade'){
+    its[i][k]=v;
+    const p=ps.find(x=>x.variety===its[i].variety&&x.grade===its[i].grade);
+    if(p){its[i].weight=p.weight;its[i].up=p.unitPriceVnd;rG();}
+  }else its[i][k]=num(v);
+  calc();
+}
+function addI(v){const vr=v||'金枕',p=ps.find(x=>x.variety===vr)||{};its.push({variety:vr,grade:p.grade||'A',weight:um==='kg'?1:(p.weight||9),up:p.unitPriceVnd||0,qty:um==='kg'?100:1});rG();calc();}
+function rmI(i){its.splice(i,1);if(!its.length)its=[{variety:'金枕',grade:'A',weight:um==='kg'?1:9,up:0,qty:1}];rG();calc();}
+
+function nQ(m){
+  edQ=null;fx=3900;um=m;
+  document.querySelectorAll('input[name=um]').forEach(r=>r.checked=r.value===um);
+  fillC();$('qd').value=td();$('qf').value='3,900';$('qn').value='';
+  $('fi').value='95,000,000';$('fc').value='70,000,000';$('fd').value='0';
+  $('fdc').value=4500;$('fdl').value=0;$('fda').value=0;$('fdo').value=0;$('qr').value=9;
+  $('ki').checked=true;$('kc').checked=true;$('kd').checked=true;
+  its=um==='kg'?[{variety:'菠萝蜜',grade:'A',weight:1,up:30000,qty:1000}]:[
+    {variety:'金枕',grade:'A',weight:9,up:130000,qty:892},
+    {variety:'金枕',grade:'B',weight:9,up:110000,qty:728},
+    {variety:'金枕',grade:'C',weight:9,up:83000,qty:200}
+  ];
+  $('et').textContent=titleOf(its);rG();calc();
+  $('ql').classList.add('hide');$('qe').classList.remove('hide');
+}
+function eQ(id){
+  const q=qs.find(x=>x.id===id);if(!q)return;
+  edQ=id;fx=n(q.fx)||3900;um=q.um==='kg'?'kg':'box';
+  document.querySelectorAll('input[name=um]').forEach(r=>r.checked=r.value===um);
+  fillC(q.cid);$('qd').value=q.date||td();$('qf').value=fI(fx);$('qn').value=q.note||'';
+  const f=q.f||{};
+  $('fi').value=fV(f.fi||0);$('fc').value=fV(f.fc||0);$('fd').value=fV(f.fd||0);
+  $('fdc').value=f.fdc??4500;$('fdl').value=f.fdl??0;$('fda').value=f.fda??0;$('fdo').value=f.fdo??0;
+  $('qr').value=q.rate??9;$('ki').checked=q.ki!==false;$('kc').checked=q.kc!==false;$('kd').checked=q.kd!==false;
+  its=(q.its||[]).map(x=>({...x,weight:um==='kg'?1:x.weight}));
+  if(!its.length)its=[{variety:'金枕',grade:'A',weight:um==='kg'?1:9,up:0,qty:1}];
+  $('et').textContent=titleOf(its);rG();calc();
+  $('ql').classList.add('hide');$('qe').classList.remove('hide');
+}
+function cQ(){edQ=null;$('qe').classList.add('hide');$('ql').classList.remove('hide');}
+
+function calc(){
+  const fx2=fx||3900,kg=um==='kg';
+  $('et').textContent=titleOf(its);hdr();
+  const rate=num($('qr').value);$('trate').textContent=rate+'%';
+  let pcs=0,vnd=0;
+  its.forEach(it=>{
+    it.weight=kg?1:num(it.weight);
+    it.vnd=kg?n(it.up)*n(it.qty):n(it.weight)*n(it.up)*n(it.qty);
+    pcs+=n(it.qty);vnd+=it.vnd;
+  });
+  const goods=vnd/fx2,fi=num($('fi').value),fc=num($('fc').value),fd=num($('fd').value);
+  const il=fi/fx2,ic=fc/fx2,id=fd/fx2,isV=fi+fc+fd,isC=il+ic+id;
+  const tb=goods+($('ki').checked?il:0)+($('kc').checked?ic:0)+($('kd').checked?id:0),dt=tb*rate/100;
+  const dc=num($('fdc').value),dl=num($('fdl').value),da=num($('fda').value),doot=num($('fdo').value);
+  const ds=dt+dc+dl+da+doot,ft=isC+ds,gt=goods+ft;
+  const ip=pcs?isC/pcs:0,dp=pcs?ds/pcs:0,fp=pcs?ft/pcs:0,gp=pcs?gt/pcs:0,un=kg?'KG':'箱';
+  const st=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
+  let gh='';
+  its.forEach((it,i)=>{
+    const q=n(it.qty);
+    it.ratio=pcs?q/pcs:0;it.cny=it.vnd/fx2;it.loaded=q?it.cny/q:0;it.intl=it.loaded+ip;it.dom=it.intl+dp;
+    st('rr'+i,(it.ratio*100).toFixed(2)+'%');
+    st('rv'+i,'₫'+fI(it.vnd));st('rc'+i,'¥'+f2(it.cny));
+    st('rl'+i,'¥'+f2(it.loaded));st('ri'+i,'¥'+f2(it.intl));st('rd'+i,'¥'+f2(it.dom));
+    gh+=`<div><b>${esc(it.variety)} ${esc(it.grade)}</b>：上车¥${f2(it.loaded)}/${un} ｜ 境外¥${f2(it.intl)}/${un} ｜ 境内¥${f2(it.dom)}/${un}</div>`;
+  });
+  $('gd').innerHTML=gh;
+  st('tp',fI(pcs));st('tv','₫'+fI(vnd));st('tc','¥'+f2(goods));
+  st('ci','¥'+f2(il));st('bi','¥'+f2(pcs?il/pcs:0));
+  st('cc','¥'+f2(ic));st('bc','¥'+f2(pcs?ic/pcs:0));
+  st('cd','¥'+f2(id));st('bd','¥'+f2(pcs?id/pcs:0));
+  st('vis','₫'+fI(isV));st('cis','¥'+f2(isC));st('bis','¥'+f2(ip));
+  st('ct','¥'+f2(dt));st('bt','¥'+f2(pcs?dt/pcs:0));
+  st('cdc','¥'+f2(dc));st('bdc','¥'+f2(pcs?dc/pcs:0));
+  st('cdl','¥'+f2(dl));st('bdl','¥'+f2(pcs?dl/pcs:0));
+  st('cda','¥'+f2(da));st('bda','¥'+f2(pcs?da/pcs:0));
+  st('cdo','¥'+f2(doot));st('bdo','¥'+f2(pcs?doot/pcs:0));
+  st('cds','¥'+f2(ds));st('bds','¥'+f2(dp));
+  st('cft','¥'+f2(ft));st('bft','¥'+f2(fp));
+  st('cgt','¥'+f2(gt));st('bgt','¥'+f2(gp));
+  st('sp',fI(pcs)+(kg?' KG':' PCS'));st('sv','₫'+fI(vnd));st('sc','¥'+f2(goods));
+  st('sf','¥'+f2(ft));st('st','¥'+f2(gt));st('sb','¥'+f2(gp));
+  return{fx:fx2,um,rate,pcs,vnd,goods,il,ic,id,isV,isC,dt,dc,dl,da,doot,ds,ft,gt,ip,dp,fp,gp};
+}
+function sQ(p){
+  const s=calc();
+  const its2=its.filter(x=>n(x.qty)>0).map(x=>({...x,weight:um==='kg'?1:n(x.weight),up:n(x.up),qty:n(x.qty),vnd:n(x.vnd),cny:n(x.cny),loaded:n(x.loaded),intl:n(x.intl),dom:n(x.dom)}));
+  if(!its2.length)return alert('至少填一行数量');
+  const cid=$('qc').value,c=cid?cs.find(x=>String(x.id)===String(cid)):null;
+  const rec={id:edQ||Date.now(),title:titleOf(its2),um,cid:cid?+cid:0,cname:c?c.name:'未选客户',date:$('qd').value||td(),fx:fx||3900,note:$('qn').value.trim(),its:its2,rate:num($('qr').value),ki:$('ki').checked,kc:$('kc').checked,kd:$('kd').checked,f:{fi:num($('fi').value),fc:num($('fc').value),fd:num($('fd').value),fdc:num($('fdc').value),fdl:num($('fdl').value),fda:num($('fda').value),fdo:num($('fdo').value),dt:s.dt},s};
+  if(edQ){const i=qs.findIndex(x=>x.id===edQ);if(i>=0)qs[i]=rec;}else qs.unshift(rec);
+  S(K.q,qs);push();cQ();rQ();
+  if(p)prQ(rec);
+}
+function rQ(){
+  const kw=($('qs').value||'').toLowerCase();
+  $('qlist').innerHTML=qs.filter(q=>!kw||(titleOf(q.its)+q.cname+q.date).toLowerCase().includes(kw)).map(q=>{
+    const kg=q.um==='kg',u=kg?'KG':'PCS',p=kg?'KG':'箱';
+    return `<div class="c"><div class="row"><b>${esc(titleOf(q.its))}</b><span class="m">${esc(q.date)}</span></div><div class="m">客户：${esc(q.cname)} ｜ 汇率 ${fI(q.fx)} ｜ ${kg?'按公斤':'按箱'} ${fI(q.s?.pcs)}${u}</div><div class="row"><span>货款：<b class="vnd">₫${fI(q.s?.vnd)}</b></span><span>总成本：<b style="color:#1677ff">¥${f2(q.s?.gt)}</b></span></div><div class="m">平均：¥${f2(q.s?.gp)}/${p}</div><div class="row" style="margin-top:5px"><button class="b s" onclick="eQ(${q.id})">编辑</button><button class="b g s" onclick="prQ(qs.find(x=>x.id===${q.id}))">PDF</button><button class="b r s" onclick="dQ(${q.id})">删除</button></div></div>`;
+  }).join('')||'<div class="m">暂无报价</div>';
+}
+function dQ(id){if(!confirm('删除这条报价？'))return;qs=qs.filter(x=>x.id!==id);S(K.q,qs);push();rQ();}
+
+function prQ(q){
+  const s=q.s||{},kg=q.um==='kg',p=kg?'KG':'箱',fx2=q.fx||3900,pcs=s.pcs||0,f=q.f||{};
+  const rows=(q.its||[]).map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.variety)}</td><td>${esc(it.grade)}</td><td>${kg?'-':fI(it.weight)}</td><td>${fI(it.up)}</td><td>${fI(it.qty)}</td><td>${(n(it.ratio)*100).toFixed(2)}%</td><td>₫${fI(it.vnd)}</td><td>¥${f2(it.cny)}</td><td>¥${f2(it.loaded)}</td><td>¥${f2(it.intl)}</td><td>¥${f2(it.dom)}</td></tr>`).join('');
+  const fees=[['货款合计','₫'+fI(s.vnd),'¥'+f2(s.goods),''],['境外物流','₫'+fI(f.fi),'¥'+f2(f.fi/fx2),'¥'+f2(pcs?f.fi/fx2/pcs:0)+'/'+p],['境外清关','₫'+fI(f.fc),'¥'+f2(f.fc/fx2),'¥'+f2(pcs?f.fc/fx2/pcs:0)+'/'+p],['境外单证','₫'+fI(f.fd),'¥'+f2(f.fd/fx2),'¥'+f2(pcs?f.fd/fx2/pcs:0)+'/'+p],['境外合计','₫'+fI(f.fi+f.fc+f.fd),'¥'+f2((f.fi+f.fc+f.fd)/fx2),'¥'+f2(s.ip)+'/'+p],['境内税金('+(q.rate??9)+'%)','-','¥'+f2(f.dt),'¥'+f2(pcs?f.dt/pcs:0)+'/'+p],['境内清关','-','¥'+f2(f.fdc),'¥'+f2(pcs?f.fdc/pcs:0)+'/'+p],['境内物流','-','¥'+f2(f.fdl),'¥'+f2(pcs?f.fdl/pcs:0)+'/'+p],['境内代卖','-','¥'+f2(f.fda),'¥'+f2(pcs?f.fda/pcs:0)+'/'+p],['境内其他','-','¥'+f2(f.fdo),'¥'+f2(pcs?f.fdo/pcs:0)+'/'+p],['境内小计','-','¥'+f2(s.ds),'¥'+f2(s.dp)+'/'+p],['费用合计','-','¥'+f2(s.ft),'¥'+f2(s.fp)+'/'+p],['总成本','₫'+fI(s.vnd)+' + 费用','¥'+f2(s.gt),'¥'+f2(s.gp)+'/'+p]].map(r=>`<tr><td style="text-align:left">${r[0]}</td><td style="text-align:right">${r[1]}</td><td style="text-align:right">${r[2]}</td><td style="text-align:right">${r[3]}</td></tr>`).join('');
+  $('pa').innerHTML=`<div class="pt">${esc(titleOf(q.its))}</div><div class="pc">湖北冠越农产品贸易有限公司</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px"><span>日期：${esc(q.date)}</span><span>客户：${esc(q.cname)}</span><span>汇率：1CNY=${fI(q.fx)}VND</span><span>方式：${kg?'按公斤(KG)':'按箱(PCS)'}</span></div><b>一、货款部分</b><table><thead><tr><th>序号</th><th>品种</th><th>分类</th><th>单重KG</th><th>单价VND</th><th>${kg?'数量KG':'数量PCS'}</th><th>比例</th><th>金额VND</th><th>金额CNY</th><th>上车/${p}</th><th>境外/${p}</th><th>境内/${p}</th></tr></thead><tbody>${rows}<tr><td colspan="5">货款合计</td><td>${fI(pcs)}</td><td>100%</td><td>₫${fI(s.vnd)}</td><td>¥${f2(s.goods)}</td><td colspan="3"></td></tr></tbody></table><b>二、费用部分</b><table><thead><tr><th>项目</th><th>金额VND</th><th>金额CNY</th><th>分摊/${p}</th></tr></thead><tbody>${fees}</tbody></table><div style="margin-top:6px">备注：${esc(q.note||'-')}</div>`;
+  setTimeout(()=>window.print(),100);
+}
+function rP(){$('plist').innerHTML=ps.map(p=>`<div class="c"><div class="row"><b>${esc(p.variety)} ${esc(p.grade)}</b><button class="b r s" onclick="dP(${p.id})">删</button></div><div class="m">单重：${fI(p.weight)}KG ｜ 单价：₫${fI(p.unitPriceVnd)} ｜ ${esc(p.note||'')}</div></div>`).join('')||'<div class="m">暂无产品</div>';}
+function sP(){const v=$('pv').value.trim(),g=$('pg').value.trim(),w=num($('pw').value),u=num($('pu').value),nt=$('pn').value.trim();if(!v||!g||!w)return alert('请填品种/分类/单重');ps.unshift({id:Date.now(),variety:v,grade:g,weight:w,unitPriceVnd:u,note:nt});S(K.p,ps);push();rP();pR();alert('已保存');}
+function pR(){$('pv').value='金枕';$('pg').value='A';$('pw').value=9;$('pu').value='0';$('pn').value='';}
+function dP(id){if(!confirm('删除产品？'))return;ps=ps.filter(x=>x.id!==id);S(K.p,ps);push();rP();}
+function bP(){const lines=$('pb').value.trim().split(/\r?\n/).filter(Boolean);let c=0;lines.forEach((ln,i)=>{const a=ln.split(/[\t| ]+/);if(a.length<4)return;const w=num(a[2]),u=num(a[3]);if(!a[0]||!w)return;ps.unshift({id:Date.now()+i,variety:a[0],grade:a[1]||'A',weight:w,unitPriceVnd:u,note:a.slice(4).join(' ')||''});c++;});if(c){S(K.p,ps);push();$('pb').value='';rP();alert('已加'+c+'条');}}
+function rC(){$('clist').innerHTML=cs.map(c=>`<div class="c"><div class="row"><b>${esc(c.name)}</b><button class="b r s" onclick="dC(${c.id})">删</button></div><div class="m">${esc(c.contact||'')} ${esc(c.phone||'')} ${esc(c.addr||'')}</div></div>`).join('')||'<div class="m">暂无客户</div>';}
+function addC(){const name=$('cn').value.trim();if(!name)return alert('请填客户名称');cs.unshift({id:Date.now(),name,contact:$('ct').value.trim(),phone:$('cp').value.trim(),addr:$('ca').value.trim()});S(K.c,cs);push();$('cn').value='';$('ct').value='';$('cp').value='';$('ca').value='';rC();}
+function dC(id){if(!confirm('删除客户？'))return;cs=cs.filter(x=>x.id!==id);S(K.c,cs);push();rC();}
+function exp(){const b=new Blob([JSON.stringify({qs,ps,cs},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='erp-'+td()+'.json';a.click();}
+function imp(){const inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d.qs))qs=d.qs;if(Array.isArray(d.ps))ps=d.ps;if(Array.isArray(d.cs))cs=d.cs;S(K.q,qs);S(K.p,ps);S(K.c,cs);push();go('q');alert('导入成功');}catch(err){alert('格式不对');}};r.readAsText(f);};inp.click();}
+go('q');sy('同步中...');setTimeout(()=>pull(0),300);
+</script>
+</body>
+</html>
