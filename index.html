@@ -4,28 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ERP">
+<meta name="apple-mobile-web-app-title" content="冠越ERP">
 <meta name="theme-color" content="#1677ff">
-<title>越南榴莲报价表</title>
+<title>湖北冠越农产品贸易有限公司</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:-apple-system,system-ui;margin:0;background:#f2f3f5;color:#222;padding-bottom:30px}
-.page{padding:8px;max-width:980px;margin:auto}
-h2{margin:6px 0;font-size:18px;text-align:center}
-.main-nav,.quote-nav{display:flex;gap:5px;position:sticky;z-index:90;background:#f2f3f5;padding:5px 0}
-.main-nav{top:0;margin-bottom:6px}
-.main-nav button{flex:1;padding:10px 2px;border:0;border-radius:9px;background:#e5e6eb;color:#333;font-size:13px}
-.main-nav button.active{background:#1677ff;color:#fff}
-.quote-nav{top:44px;z-index:85;background:rgba(255,255,255,.96);border-radius:10px;box-shadow:0 2px 6px #0001;overflow-x:auto;margin-bottom:8px}
-.quote-nav button{flex:1;min-width:64px;padding:8px 6px;border:0;border-radius:7px;background:#f2f3f5;color:#555;font-size:12px;white-space:nowrap}
-.quote-nav button.active{background:#e8f3ff;color:#1677ff;font-weight:600}
-.card{background:#fff;border-radius:10px;padding:8px;margin:8px 0;box-shadow:0 1px 2px #0001;scroll-margin-top:96px}
+body{font-family:-apple-system,system-ui;margin:0;background:#f2f3f5;color:#222;padding-bottom:24px}
+.topbar{position:sticky;top:0;z-index:120;background:#fff;display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #e5e6eb;box-shadow:0 1px 3px #0001}
+.menu-btn{padding:6px 10px;border:0;border-radius:8px;background:#1677ff;color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.top-title{font-size:14px;font-weight:700;flex:1;text-align:center;padding-right:56px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:190;display:none}
+.overlay.show{display:block}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:112px;background:#fff;border-right:1px solid #e5e6eb;padding:10px 6px;display:flex;flex-direction:column;gap:5px;z-index:200;overflow-y:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:2px 0 10px #0002}
+.sidebar.open{transform:translateX(0)}
+.sidebar button{width:100%;padding:10px 2px;border:0;border-radius:8px;background:#f2f3f5;color:#333;font-size:12px;line-height:1.25;text-align:center;font-weight:500}
+.sidebar button.active{background:#1677ff;color:#fff;font-weight:600}
+.sidebar .sub{margin-top:4px;padding-top:6px;border-top:1px dashed #ddd;display:flex;flex-direction:column;gap:4px}
+.sidebar .sub button{background:#eef5ff;color:#1677ff;font-size:11px;padding:7px 2px}
+.sidebar .sub button.active{background:#1677ff;color:#fff}
+.sidebar .sub-title{font-size:10px;color:#999;text-align:center;margin:2px 0}
+.content{padding:8px;max-width:100%;margin:auto}
+.card{background:#fff;border-radius:10px;padding:8px;margin:8px 0;box-shadow:0 1px 2px #0001;scroll-margin-top:56px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .wrap{flex-wrap:wrap}
 .btn{padding:7px 10px;border:0;border-radius:8px;background:#1677ff;color:#fff;font-size:12px}
 .btn.gray{background:#e5e6eb;color:#333}.btn.red{background:#f53f3f}.btn.green{background:#00b42a}.btn.s{padding:5px 8px;font-size:12px}
 input,select,textarea{padding:7px;border:1px solid #ddd;border-radius:6px;font-size:13px;width:100%;background:#fff}
-textarea{min-height:90px;resize:vertical;font-size:12px}
+textarea{min-height:88px;resize:vertical;font-size:12px}
 .field{margin:5px 0}.field label{display:block;font-size:11px;color:#666;margin-bottom:2px}
 .muted{color:#86909c;font-size:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -33,11 +38,11 @@ textarea{min-height:90px;resize:vertical;font-size:12px}
 .form{display:flex;gap:6px;margin:6px 0}.form>*{flex:1}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .chip{padding:5px 9px;border-radius:999px;border:1px solid #d9e8ff;background:#f2f8ff;color:#1677ff;font-size:12px}
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #ddd;border-radius:8px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #ddd;border-radius:8px;max-width:100%}
 table{border-collapse:collapse;width:max-content;min-width:100%;font-size:12px;background:#fff}
 th,td{border:1px solid #e5e6eb;padding:4px 5px;text-align:center;white-space:nowrap}
 th{background:#f7f8fa;font-weight:600}
-td input,td select{padding:4px;font-size:12px;border-radius:4px;min-width:62px}
+td input,td select{padding:4px;font-size:12px;border-radius:4px;min-width:60px}
 td input.r{text-align:right}
 td.vnd{text-align:right;color:#d54941;font-weight:600}
 td.num{text-align:right}
@@ -48,12 +53,11 @@ tfoot td{background:#fff7e8;font-weight:600}
 .summary-item .lab{font-size:11px;color:#86909c}
 .summary-item .val{font-size:14px;font-weight:700;color:#1677ff;margin-top:2px}
 .pdf-tip{margin-top:8px;padding:8px;border-radius:8px;background:#e8f3ff;color:#1677ff;font-size:12px;line-height:1.5}
-@media(max-width:420px){.main-nav button{font-size:12px;padding:9px 1px}.quote-nav button{font-size:11px}}
 #print-area{display:none}
 @media print{
 @page{size:A4 landscape;margin:8mm}
 html,body{background:#fff!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body>.page{display:none!important}
+body>*:not(#print-area){display:none!important}
 #print-area{display:block!important;width:100%;color:#000;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 .pt{text-align:center;font-size:18px;font-weight:700;margin:0 0 8px}
 .pm{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;margin-bottom:6px}
@@ -69,144 +73,205 @@ body>.page{display:none!important}
 </style>
 </head>
 <body>
-<div class="page">
-<h2>越南榴莲报价表</h2>
-<div class="main-nav">
-<button id="t-quote" class="active" onclick="tab('quote')">报价</button>
-<button id="t-prod" onclick="tab('prod')">产品信息</button>
-<button id="t-cust" onclick="tab('cust')">客户资料</button>
-<button id="t-more" onclick="tab('more')">备份</button>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="openSidebar()">☰ 菜单</button>
+  <div class="top-title">湖北冠越农产品贸易有限公司</div>
 </div>
 
-<div id="p-quote">
-<div id="quote-list-view">
-<div class="form"><input id="quote-search" placeholder="搜索客户/日期/品种" oninput="renderQuotes()"><button class="btn" onclick="newQuote()">新建报价</button></div>
-<div id="quote-list"></div>
-</div>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
 
-<div id="quote-editor" style="display:none">
-<div class="quote-nav">
-<button id="qn-info" class="active" onclick="jump('sec-info','qn-info')">资料</button>
-<button id="qn-goods" onclick="jump('sec-goods','qn-goods')">货款</button>
-<button id="qn-fees" onclick="jump('sec-fees','qn-fees')">费用</button>
-<button id="qn-sum" onclick="jump('sec-sum','qn-sum')">汇总/PDF</button>
-</div>
+<aside class="sidebar" id="sidebar">
+  <button id="t-quote" class="active" onclick="tab('quote')">产品报价</button>
+  <button id="t-prod" onclick="tab('prod')">产品信息</button>
+  <button id="t-cust" onclick="tab('cust')">客户信息</button>
+  <button id="t-more" onclick="tab('more')">系统备份</button>
 
-<div class="card" id="sec-info">
-<div class="row"><b id="editor-title">新建报价</b><button class="btn gray s" onclick="closeEditor()">返回</button></div>
-<div class="field"><label>客户资料（选择）</label><div class="form" style="margin:0"><select id="q-customer" onchange="calcAll()"></select><button class="btn gray s" onclick="tab('cust')">管理客户</button></div></div>
-<div class="grid2">
-<div class="field"><label>日期（整单共用）</label><input id="q-date" type="date"></div>
-<div class="field"><label>参考汇率（1 CNY = ? VND）</label><input id="q-fx" type="text" inputmode="numeric" value="3,900" oninput="onFx(this)"></div>
-</div>
-<div class="grid3">
-<div class="field"><label>含税方式</label><select id="q-tax-mode" onchange="taxChanged()"><option value="exclusive">不含税</option><option value="inclusive">含税</option></select></div>
-<div class="field"><label>税率 %</label><input id="q-tax-rate" type="number" inputmode="decimal" value="10" oninput="taxChanged()"></div>
-<div class="field"><label>备注/条款</label><input id="q-note" placeholder="FOB/付款方式"></div>
-</div>
-</div>
+  <div class="sub" id="sub-quote" style="display:none">
+    <div class="sub-title">报价</div>
+    <button id="qn-info" class="active" onclick="jump('sec-info','qn-info')">资料</button>
+    <button id="qn-goods" onclick="jump('sec-goods','qn-goods')">货款</button>
+    <button id="qn-fees" onclick="jump('sec-fees','qn-fees')">费用</button>
+    <button id="qn-sum" onclick="jump('sec-sum','qn-sum')">汇总PDF</button>
+  </div>
 
-<div class="card" id="sec-goods">
-<div class="row" style="margin-bottom:6px"><b>货款部分</b><button class="btn s" onclick="addItem()">+ 空白行</button></div>
-<div class="form"><input id="q-prod-search" placeholder="搜索产品" oninput="fillProdSel()"><select id="q-prod-select"></select></div>
-<div class="form"><button class="btn green s" onclick="addFromProd()">+ 从产品库添加</button><button class="btn gray s" onclick="tab('prod')">管理产品</button></div>
-<div class="chips"><span class="muted">快捷品种：</span><button class="chip" onclick="addItem('金枕')">+ 金枕</button><button class="chip" onclick="addItem('干尧')">+ 干尧</button><button class="chip" onclick="addItem('猫山王')">+ 猫山王</button></div>
-<div class="table-wrap"><table>
-<thead><tr><th>品种</th><th>分类</th><th>单重KG</th><th>单价VND</th><th>数量PCS</th><th>比例</th><th>金额VND</th><th>金额CNY</th><th>上车/箱</th><th>境外/箱</th><th>境内/箱</th><th>删</th></tr></thead>
-<tbody id="goods-tbody"></tbody>
-<tfoot><tr><td colspan="4">货款合计</td><td id="t-pcs" class="num">0</td><td>100.00%</td><td id="t-vnd" class="vnd">₫0</td><td id="t-cny" class="num">¥0.00</td><td colspan="4"></td></tr></tfoot>
-</table></div>
-</div>
+  <div class="sub" id="sub-prod" style="display:none">
+    <div class="sub-title">产品</div>
+    <button id="pn-single" class="active" onclick="jump('prod-single','pn-single')">单个</button>
+    <button id="pn-bulk" onclick="jump('prod-bulk','pn-bulk')">批量</button>
+    <button id="pn-list" onclick="jump('prod-list-wrap','pn-list')">列表</button>
+  </div>
+</aside>
 
-<div class="card" id="sec-fees">
-<div class="row" style="margin-bottom:6px"><b>费用部分</b></div>
-<div class="table-wrap"><table>
-<thead><tr><th>项目</th><th>输入金额</th><th>金额CNY</th><th>分摊/箱</th></tr></thead>
-<tbody>
-<tr><td>境外物流费(VND)</td><td><input type="text" inputmode="numeric" id="f-il" value="95,000,000" oninput="onFeeVnd(this,'il')" class="r"></td><td id="c-il" class="num calc">¥0.00</td><td id="b-il" class="num calc">¥0.00</td></tr>
-<tr><td>境外清关费(VND)</td><td><input type="text" inputmode="numeric" id="f-ic" value="70,000,000" oninput="onFeeVnd(this,'ic')" class="r"></td><td id="c-ic" class="num calc">¥0.00</td><td id="b-ic" class="num calc">¥0.00</td></tr>
-<tr><td>境外单证费(VND)</td><td><input type="text" inputmode="numeric" id="f-idoc" value="0" oninput="onFeeVnd(this,'idoc')" class="r"></td><td id="c-idoc" class="num calc">¥0.00</td><td id="b-idoc" class="num calc">¥0.00</td></tr>
-<tr><td>境外费用小计</td><td id="v-is" class="vnd">₫0</td><td id="c-is" class="num calc">¥0.00</td><td id="b-is" class="num calc">¥0.00</td></tr>
-<tr><td>境内税金(CNY)</td><td><div style="display:flex;gap:4px"><input type="number" inputmode="decimal" id="f-dt" value="0" oninput="onDomTax(this)"><button class="btn gray s" onclick="autoTax()">自动</button></div></td><td id="c-dt" class="num calc">¥0.00</td><td id="b-dt" class="num calc">¥0.00</td></tr>
-<tr><td>境内清关费(CNY)</td><td><input type="number" inputmode="decimal" id="f-dc" value="4500" oninput="onFeeCny(this,'dc')" class="r"></td><td id="c-dc" class="num calc">¥0.00</td><td id="b-dc" class="num calc">¥0.00</td></tr>
-<tr><td>境内物流费(CNY)</td><td><input type="number" inputmode="decimal" id="f-dl" value="0" oninput="onFeeCny(this,'dl')" class="r"></td><td id="c-dl" class="num calc">¥0.00</td><td id="b-dl" class="num calc">¥0.00</td></tr>
-<tr><td>境内代卖费(CNY)</td><td><input type="number" inputmode="decimal" id="f-da" value="0" oninput="onFeeCny(this,'da')" class="r"></td><td id="c-da" class="num calc">¥0.00</td><td id="b-da" class="num calc">¥0.00</td></tr>
-<tr><td>境内其他费用(CNY)</td><td><input type="number" inputmode="decimal" id="f-ot" value="0" oninput="onFeeCny(this,'ot')" class="r"></td><td id="c-ot" class="num calc">¥0.00</td><td id="b-ot" class="num calc">¥0.00</td></tr>
-<tr><td>境内费用小计</td><td>-</td><td id="c-ds" class="num calc">¥0.00</td><td id="b-ds" class="num calc">¥0.00</td></tr>
-<tr><td>费用合计</td><td>-</td><td id="c-ft" class="num calc">¥0.00</td><td id="b-ft" class="num calc">¥0.00</td></tr>
-<tr><td>总成本(货款+费用)</td><td>-</td><td id="c-gt" class="num calc">¥0.00</td><td id="b-gt" class="num calc">¥0.00</td></tr>
-</tbody></table></div>
-</div>
+<main class="content">
+  <div id="p-quote">
+    <div id="quote-list-view">
+      <div class="form">
+        <input id="quote-search" placeholder="搜索客户/日期/品种" oninput="renderQuotes()">
+        <button class="btn" onclick="newQuote()">新建报价</button>
+      </div>
+      <div id="quote-list"></div>
+    </div>
 
-<div class="card" id="sec-sum">
-<div class="row"><b>报价汇总</b></div>
-<div class="summary-box">
-<div class="summary-item"><div class="lab">总数量</div><div class="val" id="sum-pcs">0 PCS</div></div>
-<div class="summary-item"><div class="lab">货款合计</div><div class="val" id="sum-vnd">₫0</div></div>
-<div class="summary-item"><div class="lab">货款 CNY</div><div class="val" id="sum-cny">¥0.00</div></div>
-<div class="summary-item"><div class="lab">费用合计 CNY</div><div class="val" id="sum-fee">¥0.00</div></div>
-<div class="summary-item"><div class="lab">总成本 CNY</div><div class="val" id="sum-total">¥0.00</div></div>
-<div class="summary-item"><div class="lab">平均成本/箱</div><div class="val" id="sum-box">¥0.00</div></div>
-</div>
-<div class="row wrap" style="margin:10px 0 0"><button class="btn gray" onclick="closeEditor()">取消</button><button class="btn" onclick="saveQuote(false)">保存报价</button><button class="btn green" onclick="saveQuote(true)">保存并生成PDF</button></div>
-<div class="pdf-tip">点“保存并生成PDF”后，在 iPhone 打印界面点右上角分享/预览，选择“存储为 PDF / 存储到文件”。</div>
-</div>
-</div>
-</div>
+    <div id="quote-editor" style="display:none">
+      <div class="card" id="sec-info">
+        <div class="row">
+          <b id="editor-title">新建报价</b>
+          <button class="btn gray s" onclick="closeEditor()">返回</button>
+        </div>
+        <div class="field">
+          <label>客户信息</label>
+          <div class="form" style="margin:0">
+            <select id="q-customer" onchange="calcAll()"></select>
+            <button class="btn gray s" onclick="tab('cust')">管理客户</button>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label>日期（整单共用）</label><input id="q-date" type="date"></div>
+          <div class="field"><label>参考汇率（1 CNY = ? VND）</label><input id="q-fx" type="text" inputmode="numeric" value="3,900" oninput="onFx(this)"></div>
+        </div>
+        <div class="grid3">
+          <div class="field"><label>含税方式</label><select id="q-tax-mode" onchange="taxChanged()"><option value="exclusive">不含税</option><option value="inclusive">含税</option></select></div>
+          <div class="field"><label>税率 %</label><input id="q-tax-rate" type="number" inputmode="decimal" value="10" oninput="taxChanged()"></div>
+          <div class="field"><label>备注/条款</label><input id="q-note" placeholder="FOB/付款方式"></div>
+        </div>
+      </div>
 
-<div id="p-prod" style="display:none">
-<div class="card">
-<b id="prod-title">新增产品信息</b>
-<div class="grid2">
-<div class="field"><label>品种（可输入新名称）</label><input id="p-variety" list="varList" value="金枕"></div>
-<div class="field"><label>分类（可输入）</label><input id="p-grade" list="gradeList" value="A"></div>
-</div>
-<datalist id="varList"></datalist>
-<datalist id="gradeList"></datalist>
-<div class="grid2"><div class="field"><label>单重KG</label><input id="p-weight" type="number" inputmode="decimal" value="9"></div><div class="field"><label>单价VND</label><input id="p-price" type="text" inputmode="numeric" value="0" oninput="fmtProdPrice(this)"></div></div>
-<div class="field"><label>备注/规格</label><input id="p-note" placeholder="鲜果 9KG/箱"></div>
-<div class="row"><button class="btn" id="p-save" onclick="saveProd()">保存产品</button><button class="btn gray" onclick="resetProd()">清空</button></div>
-</div>
+      <div class="card" id="sec-goods">
+        <div class="row" style="margin-bottom:6px"><b>货款部分</b><button class="btn s" onclick="addItem()">+ 空白行</button></div>
+        <div class="form">
+          <input id="q-prod-search" placeholder="搜索产品" oninput="fillProdSel()">
+          <select id="q-prod-select"></select>
+        </div>
+        <div class="form">
+          <button class="btn green s" onclick="addFromProd()">+ 从产品库添加</button>
+          <button class="btn gray s" onclick="tab('prod')">管理产品</button>
+        </div>
+        <div class="chips">
+          <span class="muted">快捷品种：</span>
+          <button class="chip" onclick="addItem('金枕')">+ 金枕</button>
+          <button class="chip" onclick="addItem('干尧')">+ 干尧</button>
+          <button class="chip" onclick="addItem('猫山王')">+ 猫山王</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>品种</th><th>分类</th><th>单重KG</th><th>单价VND</th><th>数量PCS</th><th>比例</th><th>金额VND</th><th>金额CNY</th><th>上车/箱</th><th>境外/箱</th><th>境内/箱</th><th>删</th></tr></thead>
+            <tbody id="goods-tbody"></tbody>
+            <tfoot><tr><td colspan="4">货款合计</td><td id="t-pcs" class="num">0</td><td>100.00%</td><td id="t-vnd" class="vnd">₫0</td><td id="t-cny" class="num">¥0.00</td><td colspan="4"></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
 
-<div class="card">
-<b>批量添加产品</b>
-<div class="muted" style="margin:4px 0">每行一个产品，顺序：品种、分类、单重KG、单价VND、备注。建议直接从 Excel 复制粘贴（自动按制表符分隔），也支持用 | 分隔。</div>
-<textarea id="bulk-text" placeholder="金枕	A	9	130000	鲜果9KG/箱&#10;金枕	B	9	110000	鲜果9KG/箱&#10;干尧	A	9	125000	鲜果9KG/箱"></textarea>
-<div class="row wrap" style="margin-top:6px">
-<button class="btn green" onclick="bulkAdd()">批量添加</button>
-<button class="btn gray" onclick="$('bulk-text').value=''">清空</button>
-</div>
-</div>
+      <div class="card" id="sec-fees">
+        <div class="row" style="margin-bottom:6px"><b>费用部分</b></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>项目</th><th>输入金额</th><th>金额CNY</th><th>分摊/箱</th></tr></thead>
+            <tbody>
+              <tr><td>境外物流费(VND)</td><td><input type="text" inputmode="numeric" id="f-il" value="95,000,000" oninput="onFeeVnd(this,'il')" class="r"></td><td id="c-il" class="num calc">¥0.00</td><td id="b-il" class="num calc">¥0.00</td></tr>
+              <tr><td>境外清关费(VND)</td><td><input type="text" inputmode="numeric" id="f-ic" value="70,000,000" oninput="onFeeVnd(this,'ic')" class="r"></td><td id="c-ic" class="num calc">¥0.00</td><td id="b-ic" class="num calc">¥0.00</td></tr>
+              <tr><td>境外单证费(VND)</td><td><input type="text" inputmode="numeric" id="f-idoc" value="0" oninput="onFeeVnd(this,'idoc')" class="r"></td><td id="c-idoc" class="num calc">¥0.00</td><td id="b-idoc" class="num calc">¥0.00</td></tr>
+              <tr><td>境外费用小计</td><td id="v-is" class="vnd">₫0</td><td id="c-is" class="num calc">¥0.00</td><td id="b-is" class="num calc">¥0.00</td></tr>
+              <tr><td>境内税金(CNY)</td><td><div style="display:flex;gap:4px"><input type="number" inputmode="decimal" id="f-dt" value="0" oninput="onDomTax(this)"><button class="btn gray s" onclick="autoTax()">自动</button></div></td><td id="c-dt" class="num calc">¥0.00</td><td id="b-dt" class="num calc">¥0.00</td></tr>
+              <tr><td>境内清关费(CNY)</td><td><input type="number" inputmode="decimal" id="f-dc" value="4500" oninput="onFeeCny(this,'dc')" class="r"></td><td id="c-dc" class="num calc">¥0.00</td><td id="b-dc" class="num calc">¥0.00</td></tr>
+              <tr><td>境内物流费(CNY)</td><td><input type="number" inputmode="decimal" id="f-dl" value="0" oninput="onFeeCny(this,'dl')" class="r"></td><td id="c-dl" class="num calc">¥0.00</td><td id="b-dl" class="num calc">¥0.00</td></tr>
+              <tr><td>境内代卖费(CNY)</td><td><input type="number" inputmode="decimal" id="f-da" value="0" oninput="onFeeCny(this,'da')" class="r"></td><td id="c-da" class="num calc">¥0.00</td><td id="b-da" class="num calc">¥0.00</td></tr>
+              <tr><td>境内其他费用(CNY)</td><td><input type="number" inputmode="decimal" id="f-ot" value="0" oninput="onFeeCny(this,'ot')" class="r"></td><td id="c-ot" class="num calc">¥0.00</td><td id="b-ot" class="num calc">¥0.00</td></tr>
+              <tr><td>境内费用小计</td><td>-</td><td id="c-ds" class="num calc">¥0.00</td><td id="b-ds" class="num calc">¥0.00</td></tr>
+              <tr><td>费用合计</td><td>-</td><td id="c-ft" class="num calc">¥0.00</td><td id="b-ft" class="num calc">¥0.00</td></tr>
+              <tr><td>总成本(货款+费用)</td><td>-</td><td id="c-gt" class="num calc">¥0.00</td><td id="b-gt" class="num calc">¥0.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-<div class="card">
-<div class="form"><input id="prod-search" placeholder="搜索产品：品种/分类/备注" oninput="renderProds()"><button class="btn gray s" onclick="$('prod-search').value='';renderProds()">清空</button></div>
-<div id="prod-list"></div>
-</div>
-</div>
+      <div class="card" id="sec-sum">
+        <div class="row"><b>报价汇总</b></div>
+        <div class="summary-box">
+          <div class="summary-item"><div class="lab">总数量</div><div class="val" id="sum-pcs">0 PCS</div></div>
+          <div class="summary-item"><div class="lab">货款合计</div><div class="val" id="sum-vnd">₫0</div></div>
+          <div class="summary-item"><div class="lab">货款 CNY</div><div class="val" id="sum-cny">¥0.00</div></div>
+          <div class="summary-item"><div class="lab">费用合计 CNY</div><div class="val" id="sum-fee">¥0.00</div></div>
+          <div class="summary-item"><div class="lab">总成本 CNY</div><div class="val" id="sum-total">¥0.00</div></div>
+          <div class="summary-item"><div class="lab">平均成本/箱</div><div class="val" id="sum-box">¥0.00</div></div>
+        </div>
+        <div class="row wrap" style="margin:10px 0 0">
+          <button class="btn gray" onclick="closeEditor()">取消</button>
+          <button class="btn" onclick="saveQuote(false)">保存报价</button>
+          <button class="btn green" onclick="saveQuote(true)">保存并生成PDF</button>
+        </div>
+        <div class="pdf-tip">点“保存并生成PDF”后，在 iPhone 打印界面点右上角分享/预览，选择“存储为 PDF / 存储到文件”。</div>
+      </div>
+    </div>
+  </div>
 
-<div id="p-cust" style="display:none">
-<div class="card">
-<b>新增客户资料</b>
-<div class="field"><label>客户名称</label><input id="c-name" placeholder="公司/客户名"></div>
-<div class="grid2"><div class="field"><label>联系人</label><input id="c-contact"></div><div class="field"><label>电话/微信</label><input id="c-phone"></div></div>
-<div class="field"><label>地址/国家</label><input id="c-addr"></div>
-<div class="field"><label>税号/备注</label><input id="c-note"></div>
-<button class="btn" onclick="addCust()">保存客户</button>
-</div>
-<div id="cust-list"></div>
-</div>
+  <div id="p-prod" style="display:none">
+    <div class="card" id="prod-single">
+      <b id="prod-title">新增产品信息（单个）</b>
+      <div class="grid2">
+        <div class="field"><label>品种（可输入新名称）</label><input id="p-variety" list="varList" value="金枕"></div>
+        <div class="field"><label>分类（可输入）</label><input id="p-grade" list="gradeList" value="A"></div>
+      </div>
+      <datalist id="varList"></datalist>
+      <datalist id="gradeList"></datalist>
+      <div class="grid2">
+        <div class="field"><label>单重KG</label><input id="p-weight" type="number" inputmode="decimal" value="9"></div>
+        <div class="field"><label>单价VND</label><input id="p-price" type="text" inputmode="numeric" value="0" oninput="fmtProdPrice(this)"></div>
+      </div>
+      <div class="field"><label>备注/规格</label><input id="p-note" placeholder="鲜果 9KG/箱"></div>
+      <div class="row"><button class="btn" id="p-save" onclick="saveProd()">保存产品</button><button class="btn gray" onclick="resetProd()">清空/新增</button></div>
+    </div>
 
-<div id="p-more" style="display:none">
-<div class="card">
-<b>数据备份</b>
-<p class="muted">数据存在本机 Safari。换手机/清缓存前请导出 JSON。</p>
-<div class="row wrap"><button class="btn" onclick="exportData()">导出 JSON</button><button class="btn gray" onclick="importData()">导入 JSON</button></div>
-</div>
-</div>
-</div>
+    <div class="card" id="prod-bulk">
+      <b>批量添加产品</b>
+      <div class="muted" style="margin:4px 0">每行一个产品：品种、分类、单重KG、单价VND、备注。从 Excel 复制粘贴，也支持 | 分隔。</div>
+      <textarea id="bulk-text" placeholder="金枕	A	9	130000	鲜果9KG/箱&#10;金枕	B	9	110000	鲜果9KG/箱&#10;干尧	A	9	125000	鲜果9KG/箱"></textarea>
+      <div class="row wrap" style="margin-top:6px">
+        <button class="btn green" onclick="bulkAdd()">批量添加</button>
+        <button class="btn gray" onclick="$('bulk-text').value=''">清空</button>
+      </div>
+    </div>
+
+    <div class="card" id="prod-list-wrap">
+      <div class="form">
+        <input id="prod-search" placeholder="搜索产品：品种/分类/备注" oninput="renderProds()">
+        <button class="btn gray s" onclick="$('prod-search').value='';renderProds()">清空</button>
+      </div>
+      <div id="prod-list"></div>
+    </div>
+  </div>
+
+  <div id="p-cust" style="display:none">
+    <div class="card">
+      <b>新增客户信息</b>
+      <div class="field"><label>客户名称</label><input id="c-name" placeholder="公司/客户名"></div>
+      <div class="grid2">
+        <div class="field"><label>联系人</label><input id="c-contact"></div>
+        <div class="field"><label>电话/微信</label><input id="c-phone"></div>
+      </div>
+      <div class="field"><label>地址/国家</label><input id="c-addr"></div>
+      <div class="field"><label>税号/备注</label><input id="c-note"></div>
+      <button class="btn" onclick="addCust()">保存客户</button>
+    </div>
+    <div id="cust-list"></div>
+  </div>
+
+  <div id="p-more" style="display:none">
+    <div class="card">
+      <b>系统备份</b>
+      <p class="muted">数据存在本机 Safari。换手机/清缓存前请导出 JSON。</p>
+      <div class="row wrap">
+        <button class="btn" onclick="exportData()">导出 JSON</button>
+        <button class="btn gray" onclick="importData()">导入 JSON</button>
+      </div>
+    </div>
+  </div>
+</main>
+
 <div id="print-area"></div>
 
 <script>
+const COMPANY='湖北冠越农产品贸易有限公司';
 const K={cust:'erp_durian_cust_v5',quotes:'erp_durian_quotes_v5',prod:'erp_durian_prod_v5'};
 const today=()=>new Date().toISOString().slice(0,10);
 const $=id=>document.getElementById(id);
@@ -224,9 +289,9 @@ function S(id,v){const e=$(id);if(e)e.textContent=v}
 let customers=load(K.cust,[{id:1,name:'示例越南客户',contact:'Nguyen',phone:'+84...',addr:'胡志明',note:'FOB'}]);
 let quotes=load(K.quotes,[]);
 let products=load(K.prod,[
-{id:1,variety:'金枕',grade:'A',weight:9,unitPriceVnd:130000,note:'鲜果 9KG/箱'},
-{id:2,variety:'金枕',grade:'B',weight:9,unitPriceVnd:110000,note:'鲜果 9KG/箱'},
-{id:3,variety:'金枕',grade:'C',weight:9,unitPriceVnd:83000,note:'鲜果 9KG/箱'}
+  {id:1,variety:'金枕',grade:'A',weight:9,unitPriceVnd:130000,note:'鲜果 9KG/箱'},
+  {id:2,variety:'金枕',grade:'B',weight:9,unitPriceVnd:110000,note:'鲜果 9KG/箱'},
+  {id:3,variety:'金枕',grade:'C',weight:9,unitPriceVnd:83000,note:'鲜果 9KG/箱'}
 ]);
 if(!load(K.cust,null))save(K.cust,customers);
 if(!load(K.quotes,null))save(K.quotes,quotes);
@@ -235,65 +300,84 @@ if(!load(K.prod,null))save(K.prod,products);
 let editQ=null,editP=null,items=[],domAuto=true,fxValue=3900;
 let fees={il:95000000,ic:70000000,idoc:0,dt:0,dc:4500,dl:0,da:0,ot:0};
 
+function openSidebar(){$('sidebar').classList.add('open');$('overlay').classList.add('show')}
+function closeSidebar(){$('sidebar').classList.remove('open');$('overlay').classList.remove('show')}
+
 function dynVar(cur){return [...new Set(['金枕','干尧','猫山王',...products.map(p=>p.variety),cur].filter(Boolean))]}
 function dynGrade(cur){return [...new Set(['A','B','C',...products.map(p=>p.grade),cur].filter(Boolean))]}
 function fillDatalists(){
-const vs=dynVar(''),gs=dynGrade('');
-$('varList').innerHTML=vs.map(v=>`<option value="${esc(v)}">`).join('');
-$('gradeList').innerHTML=gs.map(v=>`<option value="${esc(v)}">`).join('');
+  $('varList').innerHTML=dynVar('').map(v=>`<option value="${esc(v)}">`).join('');
+  $('gradeList').innerHTML=dynGrade('').map(v=>`<option value="${esc(v)}">`).join('');
 }
 
 function tab(t){
-['quote','prod','cust','more'].forEach(x=>{$('p-'+x).style.display=x===t?'block':'none';const b=$('t-'+x);if(b)b.className=x===t?'active':''});
-if(t==='quote'){closeEditor();renderQuotes()}
-if(t==='prod'){fillDatalists();renderProds()}
-if(t==='cust')renderCust();
+  ['quote','prod','cust','more'].forEach(x=>{
+    $('p-'+x).style.display=x===t?'block':'none';
+    const b=$('t-'+x); if(b) b.className=x===t?'active':'';
+  });
+  $('sub-quote').style.display=(t==='quote')?'flex':'none';
+  $('sub-prod').style.display=(t==='prod')?'flex':'none';
+  if(t==='quote'){closeEditor();renderQuotes()}
+  if(t==='prod'){fillDatalists();renderProds();setSubProd('pn-single')}
+  if(t==='cust')renderCust();
+  closeSidebar();
 }
-function jump(sec,btn){const e=$(sec);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});['qn-info','qn-goods','qn-fees','qn-sum'].forEach(id=>{const b=$(id);if(b)b.className=id===btn?'active':''})}
+function setSubProd(id){['pn-single','pn-bulk','pn-list'].forEach(x=>{const b=$(x);if(b)b.className=x===id?'active':''})}
+function setSubQuote(id){['qn-info','qn-goods','qn-fees','qn-sum'].forEach(x=>{const b=$(x);if(b)b.className=x===id?'active':''})}
+function jump(sec,btn){
+  const e=$(sec); if(e) e.scrollIntoView({behavior:'smooth',block:'start'});
+  if(btn&&btn.startsWith('qn-')) setSubQuote(btn);
+  if(btn&&btn.startsWith('pn-')) setSubProd(btn);
+  closeSidebar();
+}
 
 function fmtProdPrice(inp){let r=inp.value.replace(/\D/g,'');if(r.length>1)r=r.replace(/^0+/,'');const v=r?parseInt(r):0;inp.value=r?v.toLocaleString('en-US'):''}
-function resetProd(){editP=null;$('prod-title').textContent='新增产品信息';$('p-save').textContent='保存产品';$('p-variety').value='金枕';$('p-grade').value='A';$('p-weight').value=9;$('p-price').value='0';$('p-note').value=''}
+function resetProd(){editP=null;$('prod-title').textContent='新增产品信息（单个）';$('p-save').textContent='保存产品';$('p-variety').value='金枕';$('p-grade').value='A';$('p-weight').value=9;$('p-price').value='0';$('p-note').value=''}
 function saveProd(){
-const variety=$('p-variety').value.trim(),grade=$('p-grade').value.trim(),weight=num($('p-weight').value),unitPriceVnd=num($('p-price').value),note=$('p-note').value.trim();
-if(!variety||!grade){alert('请填品种和分类');return}
-if(!weight){alert('请填单重KG');return}
-if(editP){const p=products.find(x=>x.id===editP);if(p)Object.assign(p,{variety,grade,weight,unitPriceVnd,note})}
-else products.unshift({id:Date.now(),variety,grade,weight,unitPriceVnd,note});
-save(K.prod,products);resetProd();fillDatalists();renderProds();fillProdSel();alert('产品已保存');
+  const variety=$('p-variety').value.trim(),grade=$('p-grade').value.trim(),weight=num($('p-weight').value),unitPriceVnd=num($('p-price').value),note=$('p-note').value.trim();
+  if(!variety||!grade){alert('请填品种和分类');return}
+  if(!weight){alert('请填单重KG');return}
+  if(editP){const p=products.find(x=>x.id===editP);if(p)Object.assign(p,{variety,grade,weight,unitPriceVnd,note})}
+  else products.unshift({id:Date.now(),variety,grade,weight,unitPriceVnd,note});
+  save(K.prod,products);resetProd();fillDatalists();renderProds();fillProdSel();alert('产品已保存');
 }
-function editProd(id){const p=products.find(x=>x.id===id);if(!p)return;editP=id;$('prod-title').textContent='编辑产品信息';$('p-save').textContent='保存修改';$('p-variety').value=p.variety;$('p-grade').value=p.grade;$('p-weight').value=p.weight;$('p-price').value=fmtV(p.unitPriceVnd);$('p-note').value=p.note||'';window.scrollTo({top:0,behavior:'smooth'})}
+function editProd(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  editP=id;$('prod-title').textContent='编辑产品信息';$('p-save').textContent='保存修改';
+  $('p-variety').value=p.variety;$('p-grade').value=p.grade;$('p-weight').value=p.weight;$('p-price').value=fmtV(p.unitPriceVnd);$('p-note').value=p.note||'';
+  jump('prod-single','pn-single');
+}
 function delProd(id){if(!confirm('删除这个产品？'))return;products=products.filter(x=>x.id!==id);save(K.prod,products);renderProds();fillProdSel()}
 
 function bulkAdd(){
-const txt=$('bulk-text').value.trim();if(!txt){alert('请先粘贴产品数据');return}
-const lines=txt.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-let added=0,skip=0;
-lines.forEach((line,idx)=>{
-let parts;
-if(line.includes('\t'))parts=line.split('\t');
-else if(line.includes('|'))parts=line.split('|');
-else parts=line.split(/\s*,\s*/);
-parts=parts.map(p=>p.trim());
-if(!line.includes('\t')&&!line.includes('|')&&parts.length>=5&&/^\d+$/.test(parts[3])&&/^\d{3}$/.test(parts[4]))parts.splice(3,2,parts[3]+','+parts[4]);
-const variety=parts[0]||'',grade=parts[1]||'',weight=num(parts[2]),unitPriceVnd=num(parts[3]),note=(parts.slice(4).join(' ')||'').trim();
-if(!variety||!grade||!weight){skip++;return}
-products.unshift({id:Date.now()+idx*13+Math.floor(Math.random()*99),variety,grade,weight,unitPriceVnd,note});
-added++;
-});
-if(added){save(K.prod,products);$('bulk-text').value='';fillDatalists();renderProds();fillProdSel()}
-alert(`成功添加 ${added} 条`+(skip?`，跳过 ${skip} 条（格式不对）`:''));
+  const txt=$('bulk-text').value.trim();if(!txt){alert('请先粘贴产品数据');return}
+  const lines=txt.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  let added=0,skip=0;
+  lines.forEach((line,idx)=>{
+    let parts;
+    if(line.includes('\t'))parts=line.split('\t');
+    else if(line.includes('|'))parts=line.split('|');
+    else parts=line.split(/\s*,\s*/);
+    parts=parts.map(p=>p.trim());
+    const variety=parts[0]||'',grade=parts[1]||'',weight=num(parts[2]),unitPriceVnd=num(parts[3]),note=(parts.slice(4).join(' ')||'').trim();
+    if(!variety||!grade||!weight){skip++;return}
+    products.unshift({id:Date.now()+idx*13+Math.floor(Math.random()*99),variety,grade,weight,unitPriceVnd,note});
+    added++;
+  });
+  if(added){save(K.prod,products);$('bulk-text').value='';fillDatalists();renderProds();fillProdSel()}
+  alert(`成功添加 ${added} 条`+(skip?`，跳过 ${skip} 条（格式不对）`:''));
 }
 
 function renderProds(){
-const kw=($('prod-search').value||'').toLowerCase();
-const list=products.filter(p=>!kw||(p.variety+' '+p.grade+' '+(p.note||'')).toLowerCase().includes(kw));
-$('prod-list').innerHTML=list.map(p=>`<div class="card"><div class="row"><b>${esc(p.variety)} ${esc(p.grade)}</b><span class="muted">${esc(p.note||'')}</span></div><div class="row" style="margin-top:6px"><span>单重：${fmtI(p.weight)} KG</span><span style="color:#d54941;font-weight:600">单价：₫${fmtI(p.unitPriceVnd)}</span></div><div class="row wrap" style="margin-top:8px"><button class="btn s" onclick="editProd(${p.id})">编辑</button><button class="btn red s" onclick="delProd(${p.id})">删除</button></div></div>`).join('')||'<div class="muted">暂无产品</div>';
+  const kw=($('prod-search').value||'').toLowerCase();
+  const list=products.filter(p=>!kw||(p.variety+' '+p.grade+' '+(p.note||'')).toLowerCase().includes(kw));
+  $('prod-list').innerHTML=list.map(p=>`<div class="card"><div class="row"><b>${esc(p.variety)} ${esc(p.grade)}</b><span class="muted">${esc(p.note||'')}</span></div><div class="row" style="margin-top:6px"><span>单重：${fmtI(p.weight)} KG</span><span style="color:#d54941;font-weight:600">单价：₫${fmtI(p.unitPriceVnd)}</span></div><div class="row wrap" style="margin-top:8px"><button class="btn s" onclick="editProd(${p.id})">编辑</button><button class="btn red s" onclick="delProd(${p.id})">删除</button></div></div>`).join('')||'<div class="muted">暂无产品</div>';
 }
 function fillProdSel(){
-const s=$('q-prod-select');if(!s)return;
-const kw=($('q-prod-search')?.value||'').toLowerCase();
-const list=products.filter(p=>!kw||(p.variety+' '+p.grade+' '+(p.note||'')).toLowerCase().includes(kw));
-s.innerHTML='<option value="">-- 选择产品信息库 --</option>'+list.map(p=>`<option value="${p.id}">${esc(p.variety)} ${esc(p.grade)}｜${fmtI(p.weight)}KG｜₫${fmtI(p.unitPriceVnd)}${p.note?'｜'+esc(p.note):''}</option>`).join('');
+  const s=$('q-prod-select');if(!s)return;
+  const kw=($('q-prod-search')?.value||'').toLowerCase();
+  const list=products.filter(p=>!kw||(p.variety+' '+p.grade+' '+(p.note||'')).toLowerCase().includes(kw));
+  s.innerHTML='<option value="">-- 选择产品信息库 --</option>'+list.map(p=>`<option value="${p.id}">${esc(p.variety)} ${esc(p.grade)}｜${fmtI(p.weight)}KG｜₫${fmtI(p.unitPriceVnd)}${p.note?'｜'+esc(p.note):''}</option>`).join('');
 }
 
 function fillCustSel(sel){const s=$('q-customer');s.innerHTML='<option value="">-- 选择客户 --</option>'+customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');if(sel)s.value=String(sel)}
@@ -318,92 +402,92 @@ function autoTax(){domAuto=true;calcAll()}
 function setFeeInputs(){$('f-il').value=fmtV(fees.il);$('f-ic').value=fmtV(fees.ic);$('f-idoc').value=fmtV(fees.idoc);$('f-dt').value=Math.round(fees.dt*100)/100;$('f-dc').value=fees.dc;$('f-dl').value=fees.dl;$('f-da').value=fees.da;$('f-ot').value=fees.ot}
 
 function newQuote(){
-editQ=null;domAuto=true;fxValue=3900;$('editor-title').textContent='新建报价';fillCustSel();fillProdSel();
-$('q-date').value=today();$('q-fx').value='3,900';$('q-tax-mode').value='exclusive';$('q-tax-rate').value=10;$('q-note').value='';
-fees={il:95000000,ic:70000000,idoc:0,dt:0,dc:4500,dl:0,da:0,ot:0};setFeeInputs();
-items=[{variety:'金枕',grade:'A',weight:9,up:130000,qty:892},{variety:'金枕',grade:'B',weight:9,up:110000,qty:728},{variety:'金枕',grade:'C',weight:9,up:83000,qty:200}];
-renderRows();calcAll();$('quote-list-view').style.display='none';$('quote-editor').style.display='block';jump('sec-info','qn-info');
+  editQ=null;domAuto=true;fxValue=3900;$('editor-title').textContent='新建报价';fillCustSel();fillProdSel();
+  $('q-date').value=today();$('q-fx').value='3,900';$('q-tax-mode').value='exclusive';$('q-tax-rate').value=10;$('q-note').value='';
+  fees={il:95000000,ic:70000000,idoc:0,dt:0,dc:4500,dl:0,da:0,ot:0};setFeeInputs();
+  items=[{variety:'金枕',grade:'A',weight:9,up:130000,qty:892},{variety:'金枕',grade:'B',weight:9,up:110000,qty:728},{variety:'金枕',grade:'C',weight:9,up:83000,qty:200}];
+  renderRows();calcAll();$('quote-list-view').style.display='none';$('quote-editor').style.display='block';jump('sec-info','qn-info');
 }
 function editQuote(id){
-const q=quotes.find(x=>x.id===id);if(!q)return;editQ=id;domAuto=q.domTaxAuto!==false;fxValue=n(q.fx)||3900;
-$('editor-title').textContent='编辑报价';fillCustSel(q.customerId);fillProdSel();$('q-date').value=q.date||today();$('q-fx').value=fmtI(fxValue);$('q-tax-mode').value=q.taxMode||'exclusive';$('q-tax-rate').value=q.taxRate??10;$('q-note').value=q.note||'';
-const f=q.fees||{};fees={il:f.il??f.intlLogVnd??0,ic:f.ic??f.intlCusVnd??0,idoc:f.idoc??f.intlDocVnd??0,dt:f.dt??f.domTaxCny??0,dc:f.dc??f.domCusCny??0,dl:f.dl??f.domLogCny??0,da:f.da??f.domAgentCny??0,ot:f.ot??f.domOtherCny??0};setFeeInputs();
-items=(q.items||[]).map(x=>({variety:x.variety,grade:x.grade,weight:x.weight,up:x.up??x.unitPriceVnd??0,qty:x.qty}));
-if(!items.length)items=[{variety:'金枕',grade:'A',weight:9,up:0,qty:1}];
-renderRows();calcAll();$('quote-list-view').style.display='none';$('quote-editor').style.display='block';jump('sec-info','qn-info');
+  const q=quotes.find(x=>x.id===id);if(!q)return;editQ=id;domAuto=q.domTaxAuto!==false;fxValue=n(q.fx)||3900;
+  $('editor-title').textContent='编辑报价';fillCustSel(q.customerId);fillProdSel();$('q-date').value=q.date||today();$('q-fx').value=fmtI(fxValue);$('q-tax-mode').value=q.taxMode||'exclusive';$('q-tax-rate').value=q.taxRate??10;$('q-note').value=q.note||'';
+  const f=q.fees||{};fees={il:f.il??f.intlLogVnd??0,ic:f.ic??f.intlCusVnd??0,idoc:f.idoc??f.intlDocVnd??0,dt:f.dt??f.domTaxCny??0,dc:f.dc??f.domCusCny??0,dl:f.dl??f.domLogCny??0,da:f.da??f.domAgentCny??0,ot:f.ot??f.domOtherCny??0};setFeeInputs();
+  items=(q.items||[]).map(x=>({variety:x.variety,grade:x.grade,weight:x.weight,up:x.up??x.unitPriceVnd??0,qty:x.qty}));
+  if(!items.length)items=[{variety:'金枕',grade:'A',weight:9,up:0,qty:1}];
+  renderRows();calcAll();$('quote-list-view').style.display='none';$('quote-editor').style.display='block';jump('sec-info','qn-info');
 }
 function closeEditor(){editQ=null;$('quote-editor').style.display='none';$('quote-list-view').style.display='block'}
 
 function calcAll(){
-const fx=fxValue||1,tr=num($('q-tax-rate').value),tm=$('q-tax-mode').value;
-let pcs=0,vnd=0;items.forEach(it=>{it.vnd=num(it.weight)*num(it.up)*num(it.qty);pcs+=num(it.qty);vnd+=it.vnd});
-const goods=vnd/fx;
-if(domAuto){fees.dt=tm==='inclusive'?(tr>0?goods-goods/(1+tr/100):0):goods*tr/100;$('f-dt').value=Math.round(fees.dt*100)/100}
-const il=fees.il/fx,ic=fees.ic/fx,idoc=fees.idoc/fx,isV=fees.il+fees.ic+fees.idoc,isC=il+ic+idoc;
-const ds=fees.dt+fees.dc+fees.dl+fees.da+fees.ot,ft=isC+ds,gt=goods+ft;
-const ip=pcs?isC/pcs:0,dp=pcs?ds/pcs:0,fp=pcs?ft/pcs:0,gp=pcs?gt/pcs:0;
-items.forEach((it,i)=>{const q=num(it.qty);it.ratio=pcs?q/pcs:0;it.cny=it.vnd/fx;it.loaded=q?it.cny/q:0;it.intlBox=it.loaded+ip;it.domBox=it.intlBox+dp;S('r-ratio-'+i,(it.ratio*100).toFixed(2)+'%');S('r-vnd-'+i,'₫'+fmtI(it.vnd));S('r-cny-'+i,'¥'+fmt2(it.cny));S('r-loaded-'+i,'¥'+fmt2(it.loaded));S('r-intl-'+i,'¥'+fmt2(it.intlBox));S('r-dom-'+i,'¥'+fmt2(it.domBox))});
-S('t-pcs',fmtI(pcs));S('t-vnd','₫'+fmtI(vnd));S('t-cny','¥'+fmt2(goods));
-S('c-il','¥'+fmt2(il));S('b-il','¥'+fmt2(pcs?il/pcs:0));S('c-ic','¥'+fmt2(ic));S('b-ic','¥'+fmt2(pcs?ic/pcs:0));S('c-idoc','¥'+fmt2(idoc));S('b-idoc','¥'+fmt2(pcs?idoc/pcs:0));S('v-is','₫'+fmtI(isV));S('c-is','¥'+fmt2(isC));S('b-is','¥'+fmt2(ip));
-S('c-dt','¥'+fmt2(fees.dt));S('b-dt','¥'+fmt2(pcs?fees.dt/pcs:0));S('c-dc','¥'+fmt2(fees.dc));S('b-dc','¥'+fmt2(pcs?fees.dc/pcs:0));S('c-dl','¥'+fmt2(fees.dl));S('b-dl','¥'+fmt2(pcs?fees.dl/pcs:0));S('c-da','¥'+fmt2(fees.da));S('b-da','¥'+fmt2(pcs?fees.da/pcs:0));S('c-ot','¥'+fmt2(fees.ot));S('b-ot','¥'+fmt2(pcs?fees.ot/pcs:0));
-S('c-ds','¥'+fmt2(ds));S('b-ds','¥'+fmt2(dp));S('c-ft','¥'+fmt2(ft));S('b-ft','¥'+fmt2(fp));S('c-gt','¥'+fmt2(gt));S('b-gt','¥'+fmt2(gp));
-S('sum-pcs',fmtI(pcs)+' PCS');S('sum-vnd','₫'+fmtI(vnd));S('sum-cny','¥'+fmt2(goods));S('sum-fee','¥'+fmt2(ft));S('sum-total','¥'+fmt2(gt));S('sum-box','¥'+fmt2(gp));
-return {fx,taxMode:tm,taxRate:tr,totalPcs:pcs,totalVnd:vnd,goodsCny:goods,ilCny:il,icCny:ic,idocCny:idoc,isVnd:isV,isCny:isC,dtCny:fees.dt,dcCny:fees.dc,dlCny:fees.dl,daCny:fees.da,otCny:fees.ot,dsCny:ds,ftCny:ft,gtCny:gt,ip,dp,fp,gp};
+  const fx=fxValue||1,tr=num($('q-tax-rate').value),tm=$('q-tax-mode').value;
+  let pcs=0,vnd=0;items.forEach(it=>{it.vnd=num(it.weight)*num(it.up)*num(it.qty);pcs+=num(it.qty);vnd+=it.vnd});
+  const goods=vnd/fx;
+  if(domAuto){fees.dt=tm==='inclusive'?(tr>0?goods-goods/(1+tr/100):0):goods*tr/100;$('f-dt').value=Math.round(fees.dt*100)/100}
+  const il=fees.il/fx,ic=fees.ic/fx,idoc=fees.idoc/fx,isV=fees.il+fees.ic+fees.idoc,isC=il+ic+idoc;
+  const ds=fees.dt+fees.dc+fees.dl+fees.da+fees.ot,ft=isC+ds,gt=goods+ft;
+  const ip=pcs?isC/pcs:0,dp=pcs?ds/pcs:0,fp=pcs?ft/pcs:0,gp=pcs?gt/pcs:0;
+  items.forEach((it,i)=>{const q=num(it.qty);it.ratio=pcs?q/pcs:0;it.cny=it.vnd/fx;it.loaded=q?it.cny/q:0;it.intlBox=it.loaded+ip;it.domBox=it.intlBox+dp;S('r-ratio-'+i,(it.ratio*100).toFixed(2)+'%');S('r-vnd-'+i,'₫'+fmtI(it.vnd));S('r-cny-'+i,'¥'+fmt2(it.cny));S('r-loaded-'+i,'¥'+fmt2(it.loaded));S('r-intl-'+i,'¥'+fmt2(it.intlBox));S('r-dom-'+i,'¥'+fmt2(it.domBox))});
+  S('t-pcs',fmtI(pcs));S('t-vnd','₫'+fmtI(vnd));S('t-cny','¥'+fmt2(goods));
+  S('c-il','¥'+fmt2(il));S('b-il','¥'+fmt2(pcs?il/pcs:0));S('c-ic','¥'+fmt2(ic));S('b-ic','¥'+fmt2(pcs?ic/pcs:0));S('c-idoc','¥'+fmt2(idoc));S('b-idoc','¥'+fmt2(pcs?idoc/pcs:0));S('v-is','₫'+fmtI(isV));S('c-is','¥'+fmt2(isC));S('b-is','¥'+fmt2(ip));
+  S('c-dt','¥'+fmt2(fees.dt));S('b-dt','¥'+fmt2(pcs?fees.dt/pcs:0));S('c-dc','¥'+fmt2(fees.dc));S('b-dc','¥'+fmt2(pcs?fees.dc/pcs:0));S('c-dl','¥'+fmt2(fees.dl));S('b-dl','¥'+fmt2(pcs?fees.dl/pcs:0));S('c-da','¥'+fmt2(fees.da));S('b-da','¥'+fmt2(pcs?fees.da/pcs:0));S('c-ot','¥'+fmt2(fees.ot));S('b-ot','¥'+fmt2(pcs?fees.ot/pcs:0));
+  S('c-ds','¥'+fmt2(ds));S('b-ds','¥'+fmt2(dp));S('c-ft','¥'+fmt2(ft));S('b-ft','¥'+fmt2(fp));S('c-gt','¥'+fmt2(gt));S('b-gt','¥'+fmt2(gp));
+  S('sum-pcs',fmtI(pcs)+' PCS');S('sum-vnd','₫'+fmtI(vnd));S('sum-cny','¥'+fmt2(goods));S('sum-fee','¥'+fmt2(ft));S('sum-total','¥'+fmt2(gt));S('sum-box','¥'+fmt2(gp));
+  return {fx,taxMode:tm,taxRate:tr,totalPcs:pcs,totalVnd:vnd,goodsCny:goods,ilCny:il,icCny:ic,idocCny:idoc,isVnd:isV,isCny:isC,dtCny:fees.dt,dcCny:fees.dc,dlCny:fees.dl,daCny:fees.da,otCny:fees.ot,dsCny:ds,ftCny:ft,gtCny:gt,ip,dp,fp,gp};
 }
 
 function saveQuote(printAfter){
-const cid=$('q-customer').value;if(!cid){alert('请选择客户');return}
-const s=calcAll();
-const its=items.map(it=>({variety:it.variety,grade:it.grade,weight:num(it.weight),unitPriceVnd:num(it.up),up:num(it.up),qty:num(it.qty),vnd:num(it.vnd),ratio:it.ratio,cny:it.cny,loaded:it.loaded,intlBox:it.intlBox,domBox:it.domBox})).filter(x=>x.qty>0);
-if(!its.length){alert('至少填一行数量');return}
-const c=customers.find(x=>String(x.id)===String(cid));
-const rec={id:editQ||Date.now(),customerId:Number(cid),customerName:c?c.name:'',customerContact:c?c.contact:'',customerPhone:c?c.phone:'',customerAddr:c?c.addr:'',date:$('q-date').value||today(),fx:fxValue,taxMode:s.taxMode,taxRate:s.taxRate,note:$('q-note').value.trim(),items:its,fees:{...fees},domTaxAuto:domAuto,summary:s};
-if(editQ){const i=quotes.findIndex(x=>x.id===editQ);if(i>=0)quotes[i]=rec;else quotes.unshift(rec)}else quotes.unshift(rec);
-save(K.quotes,quotes);closeEditor();renderQuotes();
-if(printAfter){buildPrint(rec);setTimeout(()=>window.print(),150)}
+  const cid=$('q-customer').value;if(!cid){alert('请选择客户');return}
+  const s=calcAll();
+  const its=items.map(it=>({variety:it.variety,grade:it.grade,weight:num(it.weight),unitPriceVnd:num(it.up),up:num(it.up),qty:num(it.qty),vnd:num(it.vnd),ratio:it.ratio,cny:it.cny,loaded:it.loaded,intlBox:it.intlBox,domBox:it.domBox})).filter(x=>x.qty>0);
+  if(!its.length){alert('至少填一行数量');return}
+  const c=customers.find(x=>String(x.id)===String(cid));
+  const rec={id:editQ||Date.now(),customerId:Number(cid),customerName:c?c.name:'',customerContact:c?c.contact:'',customerPhone:c?c.phone:'',customerAddr:c?c.addr:'',date:$('q-date').value||today(),fx:fxValue,taxMode:s.taxMode,taxRate:s.taxRate,note:$('q-note').value.trim(),items:its,fees:{...fees},domTaxAuto:domAuto,summary:s};
+  if(editQ){const i=quotes.findIndex(x=>x.id===editQ);if(i>=0)quotes[i]=rec;else quotes.unshift(rec)}else quotes.unshift(rec);
+  save(K.quotes,quotes);closeEditor();renderQuotes();
+  if(printAfter){buildPrint(rec);setTimeout(()=>window.print(),150)}
 }
 
 function renderQuotes(){
-const kw=($('quote-search').value||'').toLowerCase();
-const list=quotes.filter(q=>{if(!kw)return true;return (q.customerName+' '+q.date+' '+(q.items||[]).map(x=>x.variety+x.grade).join(' ')).toLowerCase().includes(kw)});
-$('quote-list').innerHTML=list.map(q=>`<div class="card"><div class="row"><b>${esc(q.customerName||'未选客户')}</b><span class="muted">${esc(q.date)}</span></div><div class="muted" style="margin-top:4px">汇率 ${fmtI(q.fx)} ｜ PCS ${fmtI(q.summary?.totalPcs)} ｜ ${q.taxMode==='inclusive'?'含税':'不含税'} ${q.taxRate}%</div><div class="row" style="margin-top:6px"><span>货款：<b style="color:#d54941">₫${fmtI(q.summary?.totalVnd)}</b></span><span>总成本：<b style="color:#1677ff">¥${fmt2(q.summary?.gtCny??q.summary?.grandTotalCny)}</b></span></div><div class="row wrap" style="margin-top:8px"><button class="btn s" onclick="editQuote(${q.id})">编辑</button><button class="btn gray s" onclick="shareQuote(${q.id})">分享</button><button class="btn green s" onclick="pdfQuote(${q.id})">PDF</button><button class="btn red s" onclick="delQuote(${q.id})">删除</button></div></div>`).join('')||'<div class="muted">暂无报价</div>';
+  const kw=($('quote-search').value||'').toLowerCase();
+  const list=quotes.filter(q=>{if(!kw)return true;return (q.customerName+' '+q.date+' '+(q.items||[]).map(x=>x.variety+x.grade).join(' ')).toLowerCase().includes(kw)});
+  $('quote-list').innerHTML=list.map(q=>`<div class="card"><div class="row"><b>${esc(q.customerName||'未选客户')}</b><span class="muted">${esc(q.date)}</span></div><div class="muted" style="margin-top:4px">汇率 ${fmtI(q.fx)} ｜ PCS ${fmtI(q.summary?.totalPcs)} ｜ ${q.taxMode==='inclusive'?'含税':'不含税'} ${q.taxRate}%</div><div class="row" style="margin-top:6px"><span>货款：<b style="color:#d54941">₫${fmtI(q.summary?.totalVnd)}</b></span><span>总成本：<b style="color:#1677ff">¥${fmt2(q.summary?.gtCny??q.summary?.grandTotalCny)}</b></span></div><div class="row wrap" style="margin-top:8px"><button class="btn s" onclick="editQuote(${q.id})">编辑</button><button class="btn gray s" onclick="shareQuote(${q.id})">分享</button><button class="btn green s" onclick="pdfQuote(${q.id})">PDF</button><button class="btn red s" onclick="delQuote(${q.id})">删除</button></div></div>`).join('')||'<div class="muted">暂无报价</div>';
 }
 function delQuote(id){if(!confirm('删除这条报价？'))return;quotes=quotes.filter(x=>x.id!==id);save(K.quotes,quotes);renderQuotes()}
 function pdfQuote(id){const q=quotes.find(x=>x.id===id);if(!q)return;buildPrint(q);setTimeout(()=>window.print(),100)}
 
 function buildPrint(q){
-const s=q.summary||{},f=q.fees||{};
-const rows=(q.items||[]).map((it,i)=>{const v=it.vnd??(n(it.weight)*n(it.unitPriceVnd??it.up)*n(it.qty));return `<tr><td>${i+1}</td><td>${esc(it.variety)}</td><td>${esc(it.grade)}</td><td class="r">${fmtI(it.weight)}</td><td class="r">${fmtI(it.unitPriceVnd??it.up)}</td><td class="r">${fmtI(it.qty)}</td><td class="r">${(n(it.ratio)*100).toFixed(2)}%</td><td class="r">₫${fmtI(v)}</td><td class="r">¥${fmt2(it.cny)}</td><td class="r">¥${fmt2(it.loaded)}</td><td class="r">¥${fmt2(it.intlBox)}</td><td class="r">¥${fmt2(it.domBox)}</td></tr>`}).join('');
-const il=f.il??f.intlLogVnd??0,ic=f.ic??f.intlCusVnd??0,idoc=f.idoc??f.intlDocVnd??0,dt=f.dt??f.domTaxCny??0,dc=f.dc??f.domCusCny??0,dl=f.dl??f.domLogCny??0,da=f.da??f.domAgentCny??0,ot=f.ot??f.domOtherCny??0;
-const fx=q.fx||1,pcs=s.totalPcs||0;
-const feeRows=[
-['货款合计','₫'+fmtI(s.totalVnd),'¥'+fmt2(s.goodsCny),''],
-['境外物流费','₫'+fmtI(il),'¥'+fmt2(il/fx),'¥'+fmt2(pcs?il/fx/pcs:0)+'/箱'],
-['境外清关费','₫'+fmtI(ic),'¥'+fmt2(ic/fx),'¥'+fmt2(pcs?ic/fx/pcs:0)+'/箱'],
-['境外单证费','₫'+fmtI(idoc),'¥'+fmt2(idoc/fx),'¥'+fmt2(pcs?idoc/fx/pcs:0)+'/箱'],
-['境外合计','₫'+fmtI(il+ic+idoc),'¥'+fmt2((il+ic+idoc)/fx),'¥'+fmt2(s.ip)+'/箱'],
-['境内税金','-','¥'+fmt2(dt),'¥'+fmt2(pcs?dt/pcs:0)+'/箱'],
-['境内清关费','-','¥'+fmt2(dc),'¥'+fmt2(pcs?dc/pcs:0)+'/箱'],
-['境内物流费','-','¥'+fmt2(dl),'¥'+fmt2(pcs?dl/pcs:0)+'/箱'],
-['境内代卖费','-','¥'+fmt2(da),'¥'+fmt2(pcs?da/pcs:0)+'/箱'],
-['境内其他费用','-','¥'+fmt2(ot),'¥'+fmt2(pcs?ot/pcs:0)+'/箱'],
-['境内费用小计','-','¥'+fmt2(dt+dc+dl+da+ot),'¥'+fmt2(s.dp)+'/箱'],
-['费用合计','-','¥'+fmt2(s.ftCny),'¥'+fmt2(s.fp)+'/箱'],
-['总成本','₫'+fmtI(s.totalVnd)+' + 费用','¥'+fmt2(s.gtCny),'¥'+fmt2(s.gp)+'/箱']
-].map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r">${r[3]}</td></tr>`).join('');
-$('print-area').innerHTML=`<div class="pt">越南榴莲报价表</div><div class="pm"><span><b>日期：</b>${esc(q.date)}</span><span><b>客户：</b>${esc(q.customerName)}</span><span><b>联系人：</b>${esc(q.customerContact||'-')}</span><span><b>电话：</b>${esc(q.customerPhone||'-')}</span><span><b>地址：</b>${esc(q.customerAddr||'-')}</span><span><b>参考汇率：</b>1 CNY = ${fmtI(q.fx)} VND</span><span><b>含税方式：</b>${q.taxMode==='inclusive'?'含税':'不含税'}（${q.taxRate}%）</span></div><div class="ps">一、货款部分</div><table class="ptb"><thead><tr><th>序号</th><th>品种</th><th>分类</th><th>单重KG</th><th>单价VND</th><th>数量PCS</th><th>比例</th><th>金额VND</th><th>金额CNY</th><th>上车/箱</th><th>境外/箱</th><th>境内/箱</th></tr></thead><tbody>${rows}<tr class="total"><td colspan="5">货款合计</td><td class="r">${fmtI(s.totalPcs)}</td><td class="r">100.00%</td><td class="r">₫${fmtI(s.totalVnd)}</td><td class="r">¥${fmt2(s.goodsCny)}</td><td colspan="3"></td></tr></tbody></table><div class="ps">二、费用部分</div><table class="ptb"><thead><tr><th>项目</th><th>金额VND</th><th>金额CNY</th><th>分摊/箱</th></tr></thead><tbody>${feeRows}</tbody></table><div class="pn"><b>备注/条款：</b>${esc(q.note||'-')}</div><div class="pf"><span>制表日期：${today()}</span><span>客户确认：________________</span><span>制表人：________________</span></div>`;
+  const s=q.summary||{},f=q.fees||{};
+  const rows=(q.items||[]).map((it,i)=>{const v=it.vnd??(n(it.weight)*n(it.unitPriceVnd??it.up)*n(it.qty));return `<tr><td>${i+1}</td><td>${esc(it.variety)}</td><td>${esc(it.grade)}</td><td class="r">${fmtI(it.weight)}</td><td class="r">${fmtI(it.unitPriceVnd??it.up)}</td><td class="r">${fmtI(it.qty)}</td><td class="r">${(n(it.ratio)*100).toFixed(2)}%</td><td class="r">₫${fmtI(v)}</td><td class="r">¥${fmt2(it.cny)}</td><td class="r">¥${fmt2(it.loaded)}</td><td class="r">¥${fmt2(it.intlBox)}</td><td class="r">¥${fmt2(it.domBox)}</td></tr>`}).join('');
+  const il=f.il??f.intlLogVnd??0,ic=f.ic??f.intlCusVnd??0,idoc=f.idoc??f.intlDocVnd??0,dt=f.dt??f.domTaxCny??0,dc=f.dc??f.domCusCny??0,dl=f.dl??f.domLogCny??0,da=f.da??f.domAgentCny??0,ot=f.ot??f.domOtherCny??0;
+  const fx=q.fx||1,pcs=s.totalPcs||0;
+  const feeRows=[
+    ['货款合计','₫'+fmtI(s.totalVnd),'¥'+fmt2(s.goodsCny),''],
+    ['境外物流费','₫'+fmtI(il),'¥'+fmt2(il/fx),'¥'+fmt2(pcs?il/fx/pcs:0)+'/箱'],
+    ['境外清关费','₫'+fmtI(ic),'¥'+fmt2(ic/fx),'¥'+fmt2(pcs?ic/fx/pcs:0)+'/箱'],
+    ['境外单证费','₫'+fmtI(idoc),'¥'+fmt2(idoc/fx),'¥'+fmt2(pcs?idoc/fx/pcs:0)+'/箱'],
+    ['境外合计','₫'+fmtI(il+ic+idoc),'¥'+fmt2((il+ic+idoc)/fx),'¥'+fmt2(s.ip)+'/箱'],
+    ['境内税金','-','¥'+fmt2(dt),'¥'+fmt2(pcs?dt/pcs:0)+'/箱'],
+    ['境内清关费','-','¥'+fmt2(dc),'¥'+fmt2(pcs?dc/pcs:0)+'/箱'],
+    ['境内物流费','-','¥'+fmt2(dl),'¥'+fmt2(pcs?dl/pcs:0)+'/箱'],
+    ['境内代卖费','-','¥'+fmt2(da),'¥'+fmt2(pcs?da/pcs:0)+'/箱'],
+    ['境内其他费用','-','¥'+fmt2(ot),'¥'+fmt2(pcs?ot/pcs:0)+'/箱'],
+    ['境内费用小计','-','¥'+fmt2(dt+dc+dl+da+ot),'¥'+fmt2(s.dp)+'/箱'],
+    ['费用合计','-','¥'+fmt2(s.ftCny),'¥'+fmt2(s.fp)+'/箱'],
+    ['总成本','₫'+fmtI(s.totalVnd)+' + 费用','¥'+fmt2(s.gtCny),'¥'+fmt2(s.gp)+'/箱']
+  ].map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r">${r[3]}</td></tr>`).join('');
+  $('print-area').innerHTML=`<div class="pt">${COMPANY}</div><div class="pm"><span><b>日期：</b>${esc(q.date)}</span><span><b>客户：</b>${esc(q.customerName)}</span><span><b>联系人：</b>${esc(q.customerContact||'-')}</span><span><b>电话：</b>${esc(q.customerPhone||'-')}</span><span><b>地址：</b>${esc(q.customerAddr||'-')}</span><span><b>参考汇率：</b>1 CNY = ${fmtI(q.fx)} VND</span><span><b>含税方式：</b>${q.taxMode==='inclusive'?'含税':'不含税'}（${q.taxRate}%）</span></div><div class="ps">一、货款部分</div><table class="ptb"><thead><tr><th>序号</th><th>品种</th><th>分类</th><th>单重KG</th><th>单价VND</th><th>数量PCS</th><th>比例</th><th>金额VND</th><th>金额CNY</th><th>上车/箱</th><th>境外/箱</th><th>境内/箱</th></tr></thead><tbody>${rows}<tr class="total"><td colspan="5">货款合计</td><td class="r">${fmtI(s.totalPcs)}</td><td class="r">100.00%</td><td class="r">₫${fmtI(s.totalVnd)}</td><td class="r">¥${fmt2(s.goodsCny)}</td><td colspan="3"></td></tr></tbody></table><div class="ps">二、费用部分</div><table class="ptb"><thead><tr><th>项目</th><th>金额VND</th><th>金额CNY</th><th>分摊/箱</th></tr></thead><tbody>${feeRows}</tbody></table><div class="pn"><b>备注/条款：</b>${esc(q.note||'-')}</div><div class="pf"><span>制表日期：${today()}</span><span>客户确认：________________</span><span>制表人：________________</span></div>`;
 }
 
 function qText(q){
-const s=q.summary||{};
-const L=['越南榴莲报价表','日期：'+q.date+' ｜ 客户：'+q.customerName,'参考汇率：1 CNY = '+fmtI(q.fx)+' VND','--------------------------------'];
-(q.items||[]).forEach((it,i)=>{L.push(`${i+1}. ${it.variety} ${it.grade}｜${it.weight}KG｜₫${fmtI(it.unitPriceVnd??it.up)}｜${fmtI(it.qty)}PCS｜${(n(it.ratio)*100).toFixed(2)}%`);L.push(`   金额₫${fmtI(it.vnd??n(it.weight)*n(it.unitPriceVnd??it.up)*n(it.qty))}｜¥${fmt2(it.cny)}｜上车¥${fmt2(it.loaded)}｜境外¥${fmt2(it.intlBox)}｜境内¥${fmt2(it.domBox)}`)});
-L.push('--------------------------------','总PCS：'+fmtI(s.totalPcs),'货款VND：₫'+fmtI(s.totalVnd),'货款CNY：¥'+fmt2(s.goodsCny),'境外费用：¥'+fmt2(s.isCny),'境内费用：¥'+fmt2(s.dsCny),'费用合计：¥'+fmt2(s.ftCny),'总成本：¥'+fmt2(s.gtCny)+'（¥'+fmt2(s.gp)+'/箱）');
-if(q.note)L.push('备注：'+q.note);return L.join('\n');
+  const s=q.summary||{};
+  const L=[COMPANY,'日期：'+q.date+' ｜ 客户：'+q.customerName,'参考汇率：1 CNY = '+fmtI(q.fx)+' VND','--------------------------------'];
+  (q.items||[]).forEach((it,i)=>{L.push(`${i+1}. ${it.variety} ${it.grade}｜${it.weight}KG｜₫${fmtI(it.unitPriceVnd??it.up)}｜${fmtI(it.qty)}PCS｜${(n(it.ratio)*100).toFixed(2)}%`);L.push(`   金额₫${fmtI(it.vnd??n(it.weight)*n(it.unitPriceVnd??it.up)*n(it.qty))}｜¥${fmt2(it.cny)}｜上车¥${fmt2(it.loaded)}｜境外¥${fmt2(it.intlBox)}｜境内¥${fmt2(it.domBox)}`)});
+  L.push('--------------------------------','总PCS：'+fmtI(s.totalPcs),'货款VND：₫'+fmtI(s.totalVnd),'货款CNY：¥'+fmt2(s.goodsCny),'境外费用：¥'+fmt2(s.isCny),'境内费用：¥'+fmt2(s.dsCny),'费用合计：¥'+fmt2(s.ftCny),'总成本：¥'+fmt2(s.gtCny)+'（¥'+fmt2(s.gp)+'/箱）');
+  if(q.note)L.push('备注：'+q.note);return L.join('\n');
 }
-async function shareQuote(id){const q=quotes.find(x=>x.id===id);if(!q)return;const t=qText(q);if(navigator.share){try{await navigator.share({title:'榴莲报价 '+q.date,text:t});return}catch(e){if(e&&e.name==='AbortError')return}}const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('已复制报价单')}catch(e){alert('复制失败')}ta.remove()}
+async function shareQuote(id){const q=quotes.find(x=>x.id===id);if(!q)return;const t=qText(q);if(navigator.share){try{await navigator.share({title:COMPANY+' 报价 '+q.date,text:t});return}catch(e){if(e&&e.name==='AbortError')return}}const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('已复制报价单')}catch(e){alert('复制失败')}ta.remove()}
 
-function exportData(){const data={customers,quotes,products};const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='durian-erp-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()}
+function exportData(){const data={customers,quotes,products};const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='guanyue-erp-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()}
 function importData(){const inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d.customers))customers=d.customers;if(Array.isArray(d.quotes))quotes=d.quotes;if(Array.isArray(d.products))products=d.products;save(K.cust,customers);save(K.quotes,quotes);save(K.prod,products);renderCust();renderQuotes();renderProds();fillProdSel();fillDatalists();alert('导入成功')}catch(err){alert('文件格式不对')}};r.readAsText(f)};inp.click()}
 
 tab('quote');
