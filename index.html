@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ERP">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1677ff">
+<title>ERP单机版</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,system-ui;margin:0;background:#f2f3f5;color:#222}
+.page{padding:12px;max-width:640px;margin:auto}
+h2{margin:8px 0}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tabs button{flex:1;padding:12px;border:0;border-radius:8px;background:#e5e6eb;color:#333;font-size:15px}
+.tabs button.active{background:#1677ff;color:#fff}
+.card{background:#fff;border-radius:10px;padding:12px;margin:8px 0;box-shadow:0 1px 2px #0001}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{padding:8px 12px;border:0;border-radius:8px;background:#1677ff;color:#fff;font-size:14px}
+.btn.gray{background:#e5e6eb;color:#333}
+.btn.red{background:#f53f3f}
+input{padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;width:100%}
+.form{display:flex;gap:8px;margin:8px 0}
+.form input{flex:1}
+.ok{color:#00b42a}
+.muted{color:#86909c;font-size:13px}
+</style>
+</head>
+<body>
+<div class="page">
+<h2>ERP 单机版</h2>
+<div class="tabs">
+<button id="t-todo" class="active" onclick="tab('todo')">待办</button>
+<button id="t-inv" onclick="tab('inv')">库存</button>
+</div>
+
+<div id="p-todo">
+  <div class="form">
+    <input id="new-todo" placeholder="新增待办标题">
+    <button class="btn" onclick="addTodo()">添加</button>
+  </div>
+  <div id="todo-list"></div>
+</div>
+
+<div id="p-inv" style="display:none">
+  <div class="form">
+    <input id="q" placeholder="搜索库存" oninput="renderInv()">
+  </div>
+  <div class="form">
+    <input id="new-name" placeholder="品名">
+    <input id="new-qty" type="number" placeholder="数量" style="width:90px;flex:none">
+    <button class="btn" onclick="addInv()">添加</button>
+  </div>
+  <div id="inv-list"></div>
+</div>
+
+<div class="card">
+  <div class="row">
+    <span class="muted">数据存在本机</span>
+    <div>
+      <button class="btn gray" onclick="exportData()">导出</button>
+      <button class="btn gray" onclick="importData()">导入</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const LS_TODO='erp_todos', LS_INV='erp_inventory';
+const defTodos=[{id:1,title:'采购申请审批',owner:'张三',status:'pending'},{id:2,title:'入库单确认',owner:'李四',status:'pending'}];
+const defInv=[{id:1,name:'螺丝',qty:100},{id:2,name:'纸箱',qty:50}];
+
+let memory={};
+function load(k,d){
+  try{const v=localStorage.getItem(k);return v?JSON.parse(v):(memory[k]??d)}
+  catch(e){return memory[k]??d}
+}
+function save(k,v){
+  memory[k]=v;
+  try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+}
+
+let todos=load(LS_TODO,defTodos), inv=load(LS_INV,defInv);
+if(!load(LS_TODO,null))save(LS_TODO,todos);
+if(!load(LS_INV,null))save(LS_INV,inv);
+
+function tab(n){
+  document.getElementById('p-todo').style.display=n==='todo'?'block':'none';
+  document.getElementById('p-inv').style.display=n==='inv'?'block':'none';
+  document.getElementById('t-todo').className=n==='todo'?'active':'';
+  document.getElementById('t-inv').className=n==='inv'?'active':'';
+  if(n==='inv')renderInv();
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function renderTodo(){
+  document.getElementById('todo-list').innerHTML=todos.map(x=>`
+    <div class="card">
+      <div class="row"><b>${esc(x.title)}</b><span class="muted">${esc(x.owner)}</span></div>
+      <div class="row" style="margin-top:8px">
+        <span>${x.status==='approved'?'<span class="ok">已审批</span>':'待审批'}</span>
+        <div>
+          ${x.status==='pending'?`<button class="btn" onclick="approve(${x.id})">审批</button>`:''}
+          <button class="btn red" onclick="delTodo(${x.id})">删除</button>
+        </div>
+      </div>
+    </div>`).join('')||'<div class="muted">暂无</div>';
+}
+function addTodo(){
+  const el=document.getElementById('new-todo');
+  const v=el.value.trim(); if(!v)return;
+  todos.unshift({id:Date.now(),title:v,owner:'我',status:'pending'});
+  save(LS_TODO,todos); el.value=''; renderTodo();
+}
+function approve(id){const t=todos.find(x=>x.id===id);if(t){t.status='approved';save(LS_TODO,todos);renderTodo()}}
+function delTodo(id){todos=todos.filter(x=>x.id!==id);save(LS_TODO,todos);renderTodo()}
+
+function renderInv(){
+  const q=(document.getElementById('q').value||'').toLowerCase();
+  const list=inv.filter(x=>x.name.toLowerCase().includes(q));
+  document.getElementById('inv-list').innerHTML=list.map(x=>`
+    <div class="card">
+      <div class="row">
+        <b>${esc(x.name)}</b>
+        <span>数量：${x.qty}</span>
+        <button class="btn red" onclick="delInv(${x.id})">删</button>
+      </div>
+    </div>`).join('')||'<div class="muted">暂无</div>';
+}
+function addInv(){
+  const n=document.getElementById('new-name'), q=document.getElementById('new-qty');
+  const name=n.value.trim(), qty=Number(q.value);
+  if(!name||!qty)return;
+  inv.unshift({id:Date.now(),name,qty});
+  save(LS_INV,inv); n.value=''; q.value=''; renderInv();
+}
+function delInv(id){inv=inv.filter(x=>x.id!==id);save(LS_INV,inv);renderInv()}
+
+function exportData(){
+  const data={todos,inv};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='erp-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function importData(){
+  const input=document.createElement('input');
+  input.type='file'; input.accept='.json';
+  input.onchange=e=>{
+    const f=e.target.files[0]; if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{try{
+      const d=JSON.parse(r.result);
+      if(d.todos)todos=d.todos; if(d.inv)inv=d.inv;
+      save(LS_TODO,todos); save(LS_INV,inv);
+      renderTodo(); renderInv();
+      alert('导入成功');
+    }catch(err){alert('文件格式不对')}};
+    r.readAsText(f);
+  };
+  input.click();
+}
+
+renderTodo(); renderInv();
+</script>
+</body>
+</html>
